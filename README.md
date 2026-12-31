@@ -2,6 +2,8 @@
 
 A DeepSeek Harness (DSH) plugin that plays a short chime and shows a reminder banner at the top of the DSH Web page when a run finishes in a Session you are not currently viewing. The banner names the finished Session and offers **View** to open it.
 
+**Category:** Session & messages → Notifications and reminders (会话与消息 → 通知与提醒)
+
 ## Behavior
 
 - Watches the built-in Session status table. When a Session goes from running to idle, the plugin plays a three-note chime and adds a banner for that Session.
@@ -38,10 +40,19 @@ The repository's **CI** workflow checks that the latest published `@deepseek-ai/
 
 ## Install
 
-Install it from the DeepSeek Harness Web UI under **Plugins** → **Add plugin**:
+### From npm (recommended)
 
-- From GitHub, enter `github:AI4S-YB/dsh-answer-notifier` (or the repository URL `https://github.com/AI4S-YB/dsh-answer-notifier`).
-- From a local checkout, choose this directory, or install it with the plugin manager using this directory's absolute path.
+```sh
+dsh plugin --profile web add dsh-answer-notifier
+```
+
+### From the GitHub repository (source install)
+
+```sh
+dsh plugin --profile web add github:AI4S-YB/dsh-answer-notifier
+```
+
+You can also open **Plugins** → **Add plugin** in the DeepSeek Harness Web UI and enter `github:AI4S-YB/dsh-answer-notifier`, or choose this directory for a local checkout install.
 
 There is no build step: the host half is a plain ESM module and the client half is a browser module loaded by DSH's module loader. After installing, enable the `dsh-answer-notifier` bundle if it is not enabled.
 
@@ -50,7 +61,7 @@ There is no build step: the host half is a plain ESM module and the client half 
 - Every open browser tab of the Host runs its own copy: when several tabs are open, each can play the chime and show a banner, and each decides independently whether the Session is in view.
 - Completion detection is live while the page is open. Reloading or closing the page discards any banner that had not been dismissed; history does not replay reminders.
 - The banner is mounted in the page's top layer through the host's document portal, so it stays above dialogs and sidebars.
-- In `package.json`, `private: true` prevents accidental `npm publish`. Publishing to npm would require removing it and using a package name under an npm scope you own.
+- The package name `dsh-answer-notifier` is reserved for this project on npm. Maintainers publish a new release with `npm publish` after bumping `version` and updating `CHANGELOG.md`.
 
 ## Development
 
@@ -66,3 +77,9 @@ The GitHub Actions workflow in `.github/workflows/ci.yml` runs these checks and 
 ## License
 
 [MIT](LICENSE) © 2026 YI Zheng
+
+## Listing authorization
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display the plugin information on that site.

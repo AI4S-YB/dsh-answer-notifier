@@ -4,6 +4,8 @@
 
 一个 DeepSeek Harness（DSH）插件：当某个 Session 的一轮运行结束、而你并没有正在查看该 Session 时，在 DSH Web 页面顶部显示提醒横幅并播放一段短提示音。横幅会显示结束的 Session 名称，并提供**查看**按钮直接打开它。
 
+**能力分类：** 会话与消息 → 通知与提醒
+
 ## 行为
 
 - 监听内置的 Session 状态表。当 Session 从 running 变为 idle 时，播放三音提示音，并为该 Session 添加一条横幅。
@@ -40,10 +42,19 @@
 
 ## 安装
 
-在 DeepSeek Harness Web 界面打开 **Plugins** → **Add plugin**：
+### 从 npm 安装（推荐）
 
-- 从 GitHub 安装：输入 `github:AI4S-YB/dsh-answer-notifier`（或仓库地址 `https://github.com/AI4S-YB/dsh-answer-notifier`）。
-- 从本地目录安装：选择本目录，或用插件管理器传入本目录的绝对路径。
+```sh
+dsh plugin --profile web add dsh-answer-notifier
+```
+
+### 从 GitHub 仓库源码安装
+
+```sh
+dsh plugin --profile web add github:AI4S-YB/dsh-answer-notifier
+```
+
+也可以在 DeepSeek Harness Web 界面打开 **Plugins** → **Add plugin**，输入 `github:AI4S-YB/dsh-answer-notifier`；本地目录安装则直接选择本目录。
 
 没有构建步骤：Host 端是普通 ESM 模块，Client 端是由 DSH 模块加载器加载的浏览器模块。安装后如未自动启用，请在插件页启用 `dsh-answer-notifier` bundle。
 
@@ -52,7 +63,7 @@
 - Host 上每个打开的浏览器标签页都会运行一份插件：多标签页时各自播放提示音和显示横幅，并各自判断 Session 是否正在查看。
 - 提醒只在页面打开时生效；刷新或关闭页面会丢弃尚未关闭的横幅，历史记录不会重放提醒。
 - 横幅通过宿主的 document portal 挂载到页面顶层，因此会显示在对话框和侧栏之上。
-- `package.json` 中的 `private: true` 用于防止误执行 `npm publish`。如需发布到 npm，需要移除它，并改用你拥有的 npm scope 下的包名。
+- npm 包名 `dsh-answer-notifier` 专用于本项目。维护者在更新 `version` 和 `CHANGELOG.md` 后执行 `npm publish` 发布新版本。
 
 ## 开发
 
@@ -68,3 +79,7 @@ npm pack --dry-run
 ## 许可证
 
 [MIT](LICENSE) © 2026 YI Zheng
+
+## 收录授权
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。

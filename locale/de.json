@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Antwortbenachrichtigung",
+    "description": "Spielt einen Ton ab und zeigt oben auf der Seite einen Hinweis an, sobald ein Lauf in einer Sitzung endet, die Sie gerade nicht ansehen. Über „Anzeigen“ öffnen Sie diese Sitzung; der Hinweis bleibt bis zum Öffnen oder Schließen sichtbar. Eine sichtbare, fokussierte Hauptsitzung löst keine erneute Erinnerung aus. Fehlgeschlagene und abgebrochene Läufe gelten ebenfalls als beendet."
+  }
+}

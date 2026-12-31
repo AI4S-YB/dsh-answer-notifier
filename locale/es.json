@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Aviso de respuesta completada",
+    "description": "Reproduce un sonido y muestra un aviso en la parte superior de la página cuando termina una ejecución en una sesión que no estás viendo. Pulsa «Ver» para abrir esa sesión; el aviso permanece hasta que la abras o lo cierres. La sesión que es la vista principal visible y enfocada no vuelve a avisar. Las ejecuciones fallidas y canceladas también cuentan como terminadas."
+  }
+}

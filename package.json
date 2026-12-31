@@ -1,0 +1,60 @@
+{
+  "name": "dsh-answer-notifier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Plays a chime and shows a page reminder when a run finishes in a DeepSeek Harness Session you are not viewing.",
+  "license": "MIT",
+  "author": "YI Zheng",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "notification",
+    "web-audio"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AI4S-YB/dsh-answer-notifier.git"
+  },
+  "homepage": "https://github.com/AI4S-YB/dsh-answer-notifier#readme",
+  "bugs": {
+    "url": "https://github.com/AI4S-YB/dsh-answer-notifier/issues"
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-session-status",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  }
+}

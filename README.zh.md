@@ -1,0 +1,70 @@
+# 回答完成提醒（Answer notifier）
+
+[English](README.md) | 中文
+
+一个 DeepSeek Harness（DSH）插件：当某个 Session 的一轮运行结束、而你并没有正在查看该 Session 时，在 DSH Web 页面顶部显示提醒横幅并播放一段短提示音。横幅会显示结束的 Session 名称，并提供**查看**按钮直接打开它。
+
+## 行为
+
+- 监听内置的 Session 状态表。当 Session 从 running 变为 idle 时，播放三音提示音，并为该 Session 添加一条横幅。
+- 正在可见、聚焦的主视图中查看的 Session 不会重复提醒；其他任何 Session 的完成都会提醒，即使页面处于可见且聚焦状态。
+- 横幅会一直保留，直到点击**查看**、关闭按钮，或该 Session 成为当前可见的主视图。
+- 触发条件看的是运行结束（running → idle），不区分成功与否；失败、取消或被用户停止的运行同样会提醒，文案只表示回答已结束，不宣称成功。
+- 提示音由 Web Audio API 合成，没有音频文件，也没有网络请求。浏览器可能要求你先与页面交互一次才能出声；横幅不受影响。
+- 点击**查看**会打开对应 Session 并移除横幅。
+- 跳过子代理（subagent）Session，由父 Session 结束时统一提醒。
+- 同一 Session 的新提醒会替换旧提醒；最多同时保留 3 条。
+- 插件不添加工具、Session 事件或持久化存储，不会向模型发送任何内容。
+- 关闭插件会移除提示音和横幅；Session 列表自带的未读圆点保持独立，不受影响。
+
+## 隐私
+
+- 无遥测、统计、远程请求或持久化存储；插件不会读取或上传消息正文。
+- 只读取页面已在内存中维护的 Session 标题、运行/空闲状态和打开/聚焦状态。
+- 不会向模型或任何第三方发送数据。
+
+## 要求
+
+- DSH Web profile，并带有内置的 Session 状态包（`@deepseek-ai/dsh-client-ui-session-status`，Web bundle 默认包含）。缺少该包的 profile 中插件不会激活。
+- DeepSeek Harness `0.4.0-rc.1` 及以上（`0.4.x` 系列），即 `package.json` 中 `engines.dsh` 声明的 `^0.4.0-rc.1`。
+
+### 兼容性
+
+| DSH 版本 | 状态 |
+| --- | --- |
+| `0.4.0-rc.1` | 已在运行中的 Web profile 上测试 |
+| `0.4.0-rc.2` | 已核对客户端 API；撰写时为最新发布版本 |
+| `0.3.x` 及更早 | 不支持 |
+
+仓库的 **CI** 工作流会在每次推送和每周检查最新发布的 `@deepseek-ai/dsh` 是否满足 `engines.dsh`。新版本超出范围时，需要按新版客户端 API 更新插件、测试并放宽版本范围。
+
+## 安装
+
+在 DeepSeek Harness Web 界面打开 **Plugins** → **Add plugin**：
+
+- 从 GitHub 安装：输入 `github:AI4S-YB/dsh-answer-notifier`（或仓库地址 `https://github.com/AI4S-YB/dsh-answer-notifier`）。
+- 从本地目录安装：选择本目录，或用插件管理器传入本目录的绝对路径。
+
+没有构建步骤：Host 端是普通 ESM 模块，Client 端是由 DSH 模块加载器加载的浏览器模块。安装后如未自动启用，请在插件页启用 `dsh-answer-notifier` bundle。
+
+## 说明
+
+- Host 上每个打开的浏览器标签页都会运行一份插件：多标签页时各自播放提示音和显示横幅，并各自判断 Session 是否正在查看。
+- 提醒只在页面打开时生效；刷新或关闭页面会丢弃尚未关闭的横幅，历史记录不会重放提醒。
+- 横幅通过宿主的 document portal 挂载到页面顶层，因此会显示在对话框和侧栏之上。
+- `package.json` 中的 `private: true` 用于防止误执行 `npm publish`。如需发布到 npm，需要移除它，并改用你拥有的 npm scope 下的包名。
+
+## 开发
+
+```sh
+node --check index.js
+node --check client.js
+node scripts/validate.mjs
+npm pack --dry-run
+```
+
+`.github/workflows/ci.yml` 会运行上述检查，并校验 `engines.dsh` 是否覆盖最新发布的 DSH 版本。
+
+## 许可证
+
+[MIT](LICENSE) © 2026 YI Zheng

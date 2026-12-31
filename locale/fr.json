@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Notification de réponse",
+    "description": "Joue un son et affiche une bannière en haut de la page lorsqu'une exécution se termine dans une session que vous ne consultez pas. Cliquez sur « Voir » pour ouvrir cette session ; la bannière reste jusqu'à son ouverture ou sa fermeture. La session affichée au premier plan et qui a le focus ne déclenche pas de nouvelle notification. Une exécution échouée ou annulée compte aussi comme terminée."
+  }
+}

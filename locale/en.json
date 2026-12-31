@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Answer notifier",
+    "description": "Plays a chime and shows a banner at the top of the page when a run finishes in a Session you are not viewing. Use View on the banner to open that Session; the banner stays until you open or close it. A Session that is the visible, focused main view is not reminded again. Failed and cancelled runs also count as finished."
+  }
+}

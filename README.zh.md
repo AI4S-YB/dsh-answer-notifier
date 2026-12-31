@@ -8,11 +8,17 @@
 
 *示意图：后台 Session 结束时页面顶部显示的提醒横幅。*
 
+![回答完成提醒插件预览：DeepSeek 视频来电](https://raw.githubusercontent.com/AI4S-YB/dsh-answer-notifier/main/docs/demo-call.png)
+
+*示意图：长任务或里程碑式后台完成时的「DeepSeek 视频来电」整活提醒。*
+
 **能力分类：** 会话与消息 → 通知与提醒
 
 ## 行为
 
 - 监听内置的 Session 状态表。当 Session 从 running 变为 idle 时，播放三音提示音，并为该 Session 添加一条横幅。
+- **整活视频来电**：后台运行超过 10 分钟、或每第 3 次后台完成时（且你当前没在看该 Session），不再弹普通横幅，而是全屏弹出 **DeepSeek 视频来电**。点**接听**打开会话，**拒绝**显示「已老实」，**稍后** 1 分钟后再打来；普通完成仍保持轻量横幅。
+- **帮我装一下**：每条提醒都有「装一下」按钮，生成一张 1080×1440 的本地战报海报和朋友圈 / 小红书 / 群聊三套文案，可**复制文案**、**换一条**、**保存图片**，全程在浏览器本地完成。
 - 正在可见、聚焦的主视图中查看的 Session 不会重复提醒；其他任何 Session 的完成都会提醒，即使页面处于可见且聚焦状态。
 - 横幅会一直保留，直到点击**查看**、关闭按钮，或该 Session 成为当前可见的主视图。
 - 触发条件看的是运行结束（running → idle），不区分成功与否；失败、取消或被用户停止的运行同样会提醒，文案只表示回答已结束，不宣称成功。
@@ -26,7 +32,7 @@
 ## 隐私
 
 - 无遥测、统计、远程请求或持久化存储；插件不会读取或上传消息正文。
-- 只读取页面已在内存中维护的 Session 标题、运行/空闲状态和打开/聚焦状态。
+- 只读取页面已在内存中维护的 Session 标题、运行/空闲状态、完成耗时和打开/聚焦状态；分享海报与文案只使用通用耗时数据，不包含消息内容。
 - 不会向模型或任何第三方发送数据。
 
 ## 要求
@@ -61,6 +67,8 @@ dsh plugin --profile web add github:AI4S-YB/dsh-answer-notifier
 也可以在 DeepSeek Harness Web 界面打开 **Plugins** → **Add plugin**，输入 `github:AI4S-YB/dsh-answer-notifier`；本地目录安装则直接选择本目录。
 
 没有构建步骤：Host 端是普通 ESM 模块，Client 端是由 DSH 模块加载器加载的浏览器模块。安装后如未自动启用，请在插件页启用 `dsh-answer-notifier` bundle。
+
+在浏览器中打开 [`docs/demo-interactive.html`](docs/demo-interactive.html) 即可体验可点击的互动 demo。
 
 ## 说明
 

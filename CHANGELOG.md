@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## 1.1.0 — 2027-01-01
+
+- Added the playful **DeepSeek video-call** overlay: long background runs (10+ minutes) or every third background completion (when you are not viewing that Session) ring like an incoming video call. **Accept** opens the Session, **Decline** shows “已老实”, and **Later** calls back after one minute. Ordinary completions keep the lightweight banner and chime.
+- Added **帮我装一下 / Help me flex**: every reminder offers a locally generated share poster (1080×1440 PNG) and copyable captions for Moments / Rednote / group chat. Nothing leaves the browser.
+- Added synthesized ringtone, accept and decline tones; no audio files and no network requests.
+- The lightweight banner gained a **装一下 / Flex** action alongside **View**.
+- Added the clickable concept demo under `docs/demo-interactive.html` and preview screenshots.
+- English and Chinese UI copy for the new overlay; other locales fall back to English.
+
 ## 1.0.0 — 2026-12-31
 
 First public release.

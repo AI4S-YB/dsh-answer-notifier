@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer notifier · 互动演示</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Helvetica Neue', 'Microsoft YaHei', Arial, sans-serif;
+    background: #eef4fb;
+    color: #0f172a;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  [hidden] { display: none !important; }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 28px;
+    background: rgba(255, 255, 255, .86);
+    border-bottom: 1px solid #e3ebf6;
+    backdrop-filter: blur(16px);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; white-space: nowrap; }
+  .brand-logo {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, #5aa9fb, #2563eb);
+    display: grid; place-items: center; color: #fff; flex: none;
+    box-shadow: 0 6px 14px rgba(37, 99, 235, .28);
+  }
+  .brand-tag {
+    font-size: 11px; font-weight: 600; color: #2563eb;
+    background: #e8f1ff; border-radius: 99px; padding: 3px 9px;
+  }
+  .actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; justify-content: flex-end; }
+  .btn {
+    border: 1px solid #d9e4f2; background: #fff; color: #1e293b;
+    border-radius: 12px; padding: 9px 14px; font-size: 13.5px; font-weight: 600;
+    font-family: inherit; cursor: pointer; transition: transform .12s ease, box-shadow .15s ease, background .15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { box-shadow: 0 6px 16px rgba(30, 58, 138, .10); transform: translateY(-1px); }
+  .btn:active { transform: scale(.97); }
+  .btn-primary {
+    color: #fff; border-color: transparent;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, .28);
+  }
+  .btn-ghost { background: transparent; border-color: transparent; color: #64748b; }
+  .btn-ghost:hover { background: #f1f5fb; box-shadow: none; }
+
+  /* ---------- mock DSH app ---------- */
+  .app {
+    max-width: 1240px; margin: 20px auto 0; padding: 0 24px 24px;
+    display: grid; grid-template-columns: 252px 1fr; gap: 16px;
+    height: calc(100vh - 110px); min-height: 520px;
+  }
+  .sidebar, .chat {
+    background: #fff; border: 1px solid #dde7f3; border-radius: 20px;
+    box-shadow: 0 16px 40px rgba(30, 58, 138, .06);
+    overflow: hidden;
+  }
+  .sidebar { padding: 16px 12px; display: flex; flex-direction: column; }
+  .side-brand { display: flex; align-items: center; gap: 9px; padding: 4px 8px 16px; font-size: 14px; font-weight: 700; }
+  .side-brand .dot {
+    width: 24px; height: 24px; border-radius: 8px; flex: none;
+    background: linear-gradient(135deg, #5aa9fb, #2563eb);
+    display: grid; place-items: center; color: #fff; font-size: 13px;
+  }
+  .side-label { font-size: 11px; letter-spacing: 1.5px; color: #94a3b8; padding: 0 10px 8px; }
+  .session-row {
+    display: flex; align-items: center; gap: 10px;
+    border-radius: 11px; padding: 10px 11px; margin-bottom: 4px; cursor: default;
+  }
+  .session-row .bubble {
+    width: 15px; height: 12px; border-radius: 3.5px; background: #cbd5e1; flex: none;
+  }
+  .session-row .txt { min-width: 0; flex: 1; }
+  .session-row .name { font-size: 13px; font-weight: 500; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .session-row .time { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+  .session-row.active { background: #e8f1ff; }
+  .session-row.active .bubble { background: #3b82f6; }
+  .session-row.active .name { color: #1e40af; font-weight: 700; }
+  .session-row.active .time { color: #5b7bb5; }
+  .unread-dot { width: 8px; height: 8px; border-radius: 50%; background: #3b82f6; box-shadow: 0 0 0 4px rgba(59, 130, 246, .14); flex: none; }
+  .side-foot { margin-top: auto; padding: 12px 10px 2px; border-top: 1px solid #e9eff6; font-size: 12px; color: #94a3b8; }
+
+  .chat { display: flex; flex-direction: column; transition: box-shadow .3s ease; }
+  .chat.flash { box-shadow: 0 0 0 3px rgba(37, 99, 235, .35), 0 16px 40px rgba(30, 58, 138, .10); }
+  .chat-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 16px 26px; border-bottom: 1px solid #eef3f9;
+  }
+  .chat-head h1 { margin: 0; font-size: 15.5px; font-weight: 700; }
+  .chat-pill { font-size: 11.5px; color: #1d4ed8; background: #eaf2ff; border-radius: 99px; padding: 4px 10px; white-space: nowrap; }
+  .messages { flex: 1; overflow: auto; padding: 22px 26px 8px; }
+  .msg.user {
+    margin-left: auto; max-width: 72%; background: #eaf2ff; color: #334155;
+    border-radius: 16px; padding: 14px 18px; font-size: 14px; line-height: 1.6;
+  }
+  .msg.ai { margin-top: 18px; max-width: 78%; }
+  .ai-name { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #64748b; margin-bottom: 8px; }
+  .ai-avatar {
+    width: 26px; height: 26px; border-radius: 8px; flex: none;
+    background: linear-gradient(135deg, #5aa9fb, #2563eb);
+    display: grid; place-items: center; color: #fff; font-size: 13px;
+  }
+  .ai-bubble { background: #fbfcfe; border: 1px solid #e6eef8; border-radius: 16px; padding: 16px 18px; font-size: 14px; color: #334155; }
+  .ai-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+  .ai-table th { text-align: left; font-weight: 500; color: #64748b; background: #eef4fc; padding: 8px 10px; font-size: 12px; }
+  .ai-table th:first-child { border-radius: 8px 0 0 8px; }
+  .ai-table th:last-child { border-radius: 0 8px 8px 0; }
+  .ai-table td { padding: 9px 10px; border-bottom: 1px solid #edf2f8; color: #334155; }
+  .ai-table tr:last-child td { border-bottom: 0; }
+  .tag-up { color: #15803d; background: #e7f8ec; border-radius: 99px; padding: 2px 9px; font-size: 11.5px; font-weight: 600; }
+  .tag-down { color: #dc2626; background: #fdecec; border-radius: 99px; padding: 2px 9px; font-size: 11.5px; font-weight: 600; }
+  .ai-note { margin-top: 10px; font-size: 12px; color: #64748b; }
+  .composer {
+    margin: 12px 26px 22px; border: 1px solid #dbe4f0; background: #fbfcfe;
+    border-radius: 16px; padding: 14px 16px; color: #94a3b8; font-size: 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .composer .send {
+    width: 30px; height: 30px; border-radius: 50%; background: #2563eb; color: #fff;
+    display: grid; place-items: center; font-size: 15px; flex: none;
+  }
+
+  /* ---------- call overlay ---------- */
+  .call-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    display: grid; place-items: center;
+    background: rgba(5, 10, 22, .66);
+    backdrop-filter: blur(14px);
+    opacity: 0; transition: opacity .22s ease;
+    padding: 16px;
+  }
+  .call-overlay.show { opacity: 1; }
+  .phone {
+    position: relative; width: 366px; height: min(718px, 92vh);
+    border-radius: 46px; overflow: hidden;
+    background: linear-gradient(168deg, #0a1735 0%, #13234c 46%, #0b3438 100%);
+    box-shadow: 0 40px 90px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .09);
+    color: #fff; padding: 18px 26px 30px;
+    display: flex; flex-direction: column;
+    transition: transform .25s ease;
+  }
+  .phone::before {
+    content: ''; position: absolute; width: 380px; height: 380px; border-radius: 50%;
+    top: -170px; right: -140px; pointer-events: none;
+    background: radial-gradient(circle, rgba(90, 169, 251, .30), transparent 65%);
+  }
+  .phone::after {
+    content: ''; position: absolute; width: 380px; height: 380px; border-radius: 50%;
+    bottom: -180px; left: -160px; pointer-events: none;
+    background: radial-gradient(circle, rgba(124, 196, 255, .14), transparent 65%);
+  }
+  .phone > * { position: relative; z-index: 1; }
+  .phone-status {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px; font-weight: 600; letter-spacing: .3px; opacity: .9; padding: 2px 2px 0;
+  }
+  .phone-status .bars { display: flex; align-items: flex-end; gap: 2px; height: 12px; }
+  .phone-status .bars i { display: block; width: 3px; background: rgba(255, 255, 255, .85); border-radius: 1px; }
+  .phone-status .bars i:nth-child(1) { height: 4px; }
+  .phone-status .bars i:nth-child(2) { height: 6px; }
+  .phone-status .bars i:nth-child(3) { height: 9px; }
+  .phone-status .bars i:nth-child(4) { height: 12px; }
+  .notch {
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+    width: 96px; height: 26px; border-radius: 99px; background: rgba(2, 6, 16, .85);
+  }
+  .call-top { text-align: center; margin-top: 42px; }
+  .call-label { font-size: 11px; letter-spacing: 3px; color: rgba(255, 255, 255, .52); font-weight: 600; }
+  .caller-name { margin-top: 10px; font-size: 34px; font-weight: 800; letter-spacing: -.5px; }
+  .caller-sub { margin-top: 8px; font-size: 14px; color: rgba(255, 255, 255, .72); }
+
+  .avatar-wrap {
+    margin: auto 0; position: relative; display: grid; place-items: center; height: 230px;
+  }
+  .avatar {
+    position: relative; z-index: 2; width: 108px; height: 108px; border-radius: 50%;
+    background: linear-gradient(135deg, #6ab6ff, #2563eb 70%);
+    display: grid; place-items: center;
+    box-shadow: 0 0 70px rgba(96, 165, 250, .55), inset 0 0 0 1px rgba(255, 255, 255, .25);
+  }
+  .avatar svg { width: 46px; height: 46px; }
+  .ring {
+    position: absolute; width: 108px; height: 108px; border-radius: 50%;
+    border: 1px solid rgba(125, 196, 255, .5);
+    animation: ring-pulse 2.4s ease-out infinite;
+  }
+  .ring.r2 { animation-delay: .8s; }
+  .ring.r3 { animation-delay: 1.6s; }
+  .phone:not(.ringing) .ring { animation-play-state: paused; opacity: 0; }
+  @keyframes ring-pulse {
+    0% { transform: scale(1); opacity: .75; }
+    70% { transform: scale(1.85); opacity: 0; }
+    100% { transform: scale(1.85); opacity: 0; }
+  }
+  .phone.ringing .avatar { animation: avatar-bob 1.6s ease-in-out infinite; }
+  @keyframes avatar-bob {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-5px) scale(1.03); }
+  }
+  .phone.connected .avatar {
+    background: linear-gradient(135deg, #4ade80, #059669 70%);
+    box-shadow: 0 0 70px rgba(52, 211, 153, .5), inset 0 0 0 1px rgba(255, 255, 255, .25);
+    animation: none;
+  }
+  .phone.connected .ring { display: none; }
+  .call-hint {
+    text-align: center; font-size: 14px; color: rgba(255, 255, 255, .78);
+    min-height: 22px; margin-bottom: 22px;
+  }
+  .dots { display: inline-flex; gap: 4px; margin-left: 5px; vertical-align: middle; }
+  .dots i { width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, .8); animation: dot-blink 1.2s infinite; }
+  .dots i:nth-child(2) { animation-delay: .2s; }
+  .dots i:nth-child(3) { animation-delay: .4s; }
+  @keyframes dot-blink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  .call-actions {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    padding: 0 10px; transition: opacity .25s ease;
+  }
+  .round-btn {
+    border: 0; background: none; color: #fff; font-family: inherit; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    padding: 0; transition: transform .12s ease;
+  }
+  .round-btn:hover { transform: translateY(-2px); }
+  .round-btn:active { transform: scale(.94); }
+  .round-btn .circle {
+    width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, .32);
+  }
+  .round-btn .circle svg { width: 25px; height: 25px; }
+  .round-btn small { font-size: 12.5px; color: rgba(255, 255, 255, .78); }
+  .round-btn.decline .circle { background: linear-gradient(160deg, #ff6961, #ff3b30); }
+  .round-btn.later .circle { background: rgba(255, 255, 255, .16); box-shadow: none; }
+  .round-btn.accept .circle { background: linear-gradient(160deg, #42e07a, #24c24f); }
+  .round-btn.accept { animation: accept-pulse 1.8s ease-in-out infinite; }
+  @keyframes accept-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  /* ---------- toast ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 16px);
+    z-index: 500; background: #172033; color: #f1f5f9;
+    border: 1px solid #31445f; border-radius: 99px; padding: 12px 20px;
+    font-size: 14px; font-weight: 500; box-shadow: 0 16px 40px rgba(0, 0, 0, .28);
+    opacity: 0; transition: opacity .2s ease, transform .2s ease;
+    max-width: calc(100vw - 32px); text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- share modal ---------- */
+  .share-overlay {
+    position: fixed; inset: 0; z-index: 300;
+    display: grid; place-items: center;
+    background: rgba(6, 10, 22, .72); backdrop-filter: blur(12px);
+    opacity: 0; transition: opacity .22s ease; padding: 18px;
+  }
+  .share-overlay.show { opacity: 1; }
+  .share-modal {
+    position: relative; width: min(960px, 96vw); max-height: 92vh; overflow: auto;
+    background: #fff; border-radius: 26px; padding: 26px 30px 28px;
+    box-shadow: 0 40px 90px rgba(0, 0, 0, .45);
+  }
+  .share-modal h2 { margin: 0; font-size: 23px; font-weight: 800; letter-spacing: -.3px; }
+  .share-sub { margin-top: 6px; font-size: 13.5px; color: #64748b; }
+  .share-close {
+    position: absolute; top: 18px; right: 20px; width: 34px; height: 34px; border-radius: 50%;
+    border: 0; background: #f1f5fb; color: #475569; font-size: 20px; cursor: pointer; line-height: 1;
+  }
+  .share-close:hover { background: #e4ecf8; }
+  .share-body {
+    display: grid; grid-template-columns: 316px 1fr; gap: 26px; margin-top: 20px; align-items: start;
+  }
+  .poster-wrap { width: 316px; border-radius: 18px; overflow: hidden; border: 1px solid #dbe4f0; box-shadow: 0 18px 36px rgba(30, 58, 138, .16); background: #0b1220; }
+  .poster-wrap canvas { display: block; width: 100%; height: auto; }
+  .share-controls { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .tabs { display: flex; gap: 6px; background: #f1f5fb; border-radius: 12px; padding: 4px; width: max-content; }
+  .tab {
+    border: 0; background: transparent; color: #64748b; font-family: inherit;
+    font-size: 13px; font-weight: 600; padding: 8px 15px; border-radius: 9px; cursor: pointer;
+  }
+  .tab.active { background: #fff; color: #1d4ed8; box-shadow: 0 2px 8px rgba(30, 58, 138, .10); }
+  .caption-box {
+    background: #f6f9fe; border: 1px solid #e1eaf6; border-radius: 16px;
+    padding: 18px 18px; min-height: 112px; font-size: 15.5px; line-height: 1.75; color: #1e293b;
+    white-space: pre-wrap; display: flex; align-items: center;
+  }
+  .row { display: flex; gap: 9px; flex-wrap: wrap; }
+  .share-hint { font-size: 12px; color: #94a3b8; line-height: 1.6; }
+
+  @media (max-width: 900px) {
+    .app { grid-template-columns: 210px 1fr; padding: 0 14px 16px; }
+    .share-body { grid-template-columns: 1fr; justify-items: center; }
+    .share-controls { width: 100%; }
+    .poster-wrap { width: 260px; }
+  }
+  @media (max-width: 660px) {
+    .topbar { padding: 0 14px; height: auto; min-height: 60px; padding-top: 8px; padding-bottom: 8px; }
+    .brand-tag { display: none; }
+    .app { grid-template-columns: 1fr; height: auto; }
+    .sidebar { display: none; }
+    .chat { min-height: 520px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-logo" aria-hidden="true">✦</span>
+    <span>DeepSeek Harness</span>
+    <span class="brand-tag">Answer notifier · 互动演示</span>
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary" id="btnRing" type="button">▶ 重播来电</button>
+    <button class="btn" id="btnShare" type="button">✨ 帮我装一下</button>
+    <button class="btn btn-ghost" id="btnMute" type="button">🔔 铃声开</button>
+  </div>
+</header>
+
+<main class="app">
+  <aside class="sidebar">
+    <div class="side-brand"><span class="dot">✦</span> DeepSeek Harness</div>
+    <div class="side-label">会话</div>
+    <div class="session-row active">
+      <span class="bubble"></span>
+      <span class="txt"><div class="name">分析水稻转录组数据</div><div class="time">刚刚完成 · 等你回来看</div></span>
+    </div>
+    <div class="session-row">
+      <span class="bubble"></span>
+      <span class="txt"><div class="name">配置实验脚本</div><div class="time">2 小时前</div></span>
+    </div>
+    <div class="session-row">
+      <span class="bubble"></span>
+      <span class="txt"><div class="name">文献综述整理</div><div class="time">昨天</div></span>
+    </div>
+    <div class="session-row">
+      <span class="bubble"></span>
+      <span class="txt"><div class="name">蛋白质互作预测</div><div class="time">周一</div></span>
+      <span class="unread-dot" aria-hidden="true"></span>
+    </div>
+    <div class="side-foot">本演示完全本地运行，不联网、不上传。</div>
+  </aside>
+
+  <section class="chat" id="sessionCard">
+    <div class="chat-head">
+      <h1>分析水稻转录组数据</h1>
+      <span class="chat-pill">后台完成 · 2 小时 13 分</span>
+    </div>
+    <div class="messages">
+      <div class="msg user">帮我把差异表达分析的结果整理成表格。</div>
+      <div class="msg ai">
+        <div class="ai-name"><span class="ai-avatar">✦</span> DeepSeek</div>
+        <div class="ai-bubble">
+          好的，已整理完成：
+          <table class="ai-table">
+            <thead><tr><th>基因</th><th>log2FC</th><th>padj</th><th>方向</th></tr></thead>
+            <tbody>
+              <tr><td>Os01g01234</td><td>2.41</td><td>0.003</td><td><span class="tag-up">上调</span></td></tr>
+              <tr><td>Os05g05678</td><td>−1.87</td><td>0.012</td><td><span class="tag-down">下调</span></td></tr>
+              <tr><td>Os03g09012</td><td>1.02</td><td>0.041</td><td><span class="tag-up">上调</span></td></tr>
+            </tbody>
+          </table>
+          <div class="ai-note">共 3 个候选基因 · 已按 |log2FC| 排序</div>
+        </div>
+      </div>
+    </div>
+    <div class="composer"><span>给 DeepSeek Harness 发消息…</span><span class="send">↑</span></div>
+  </section>
+</main>
+
+<!-- 来电界面 -->
+<div class="call-overlay" id="callOverlay" hidden>
+  <div class="phone ringing" id="phone" role="dialog" aria-label="DeepSeek 视频通话邀请">
+    <div class="notch" aria-hidden="true"></div>
+    <div class="phone-status">
+      <span>9:41</span>
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div class="call-top">
+      <div class="call-label">视频通话邀请</div>
+      <div class="caller-name">DeepSeek</div>
+      <div class="caller-sub">你的回答写好了，接不接？</div>
+    </div>
+    <div class="avatar-wrap">
+      <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+      <div class="avatar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9a6 6 0 0 1 12 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6Z"/>
+          <path d="M10 19a2 2 0 0 0 4 0"/>
+        </svg>
+      </div>
+    </div>
+    <div class="call-hint" id="callHint">邀请你视频通话<span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="call-actions" id="callActions">
+      <button class="round-btn decline" id="btnDecline" type="button">
+        <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+        <small>拒绝</small>
+      </button>
+      <button class="round-btn later" id="btnLater" type="button">
+        <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg></span>
+        <small>稍后</small>
+      </button>
+      <button class="round-btn accept" id="btnAccept" type="button">
+        <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5c-.7.5-1.2 1.3-1.2 2.2C4 13 11 20 17.3 20.2c.9 0 1.7-.5 2.2-1.2l1.3-1.8c.4-.6.3-1.4-.3-1.9l-3-2.3c-.5-.4-1.2-.4-1.8-.1l-1.6.9c-1.6-.9-3.5-2.8-4.4-4.4l.9-1.6c.3-.6.3-1.3-.1-1.8l-2.3-3c-.5-.6-1.3-.7-1.9-.3L5 4.5Z"/></svg></span>
+        <small>接听</small>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 帮我装一下 -->
+<div class="share-overlay" id="shareOverlay" hidden>
+  <div class="share-modal" role="dialog" aria-modal="true" aria-label="帮我装一下">
+    <button class="share-close" id="btnShareClose" type="button" aria-label="关闭">×</button>
+    <h2>✨ 帮我装一下</h2>
+    <div class="share-sub">选一条文案，配一张战报，直接发。全程本地生成，不联网。</div>
+    <div class="share-body">
+      <div class="poster-wrap"><canvas id="poster" width="1080" height="1440" aria-label="分享战报预览"></canvas></div>
+      <div class="share-controls">
+        <div class="tabs" role="tablist" aria-label="文案平台">
+          <button class="tab active" data-tab="pyq" role="tab" type="button">朋友圈</button>
+          <button class="tab" data-tab="xhs" role="tab" type="button">小红书</button>
+          <button class="tab" data-tab="group" role="tab" type="button">群聊</button>
+        </div>
+        <div class="caption-box" id="captionBox" aria-live="polite"></div>
+        <div class="row">
+          <button class="btn btn-primary" id="btnCopy" type="button">复制文案</button>
+          <button class="btn" id="btnShuffle" type="button">换一条</button>
+          <button class="btn" id="btnSave" type="button">保存图片</button>
+        </div>
+        <div class="share-hint">「接听」= 打开对应会话；「拒绝」= 已老实（demo 里 7 秒后还会再打来）。<br>海报里的文案会跟着上面的选择一起变。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------ */
+  /* state                                                              */
+  /* ------------------------------------------------------------------ */
+  const state = {
+    muted: false,
+    callActive: false,
+    connected: false,
+    ringTimer: null,
+    callbackTimer: null,
+    shareTab: 'pyq',
+    captionIndex: 0,
+  };
+
+  const CAPTIONS = {
+    pyq: [
+      'AI 替我干了 2 小时 13 分，我负责喘气。',
+      '这单是 DeepSeek 自己干完的，我只是点了一下接听。',
+      '别人加班，我加了个插件。',
+    ],
+    xhs: [
+      '家人们谁懂啊，我的电脑自己把活干完了 😭',
+      '凌晨一点，DeepSeek 打电话叫我看答案',
+      '救命，这个插件让我觉得 AI 比我更急着下班',
+    ],
+    group: [
+      '不好意思刚看到，AI 早就答完了。',
+      '谁懂，刚才电脑给我打了个电话，说答案写好了。',
+      '今天的活是 AI 干的，我是负责签收的。',
+    ],
+  };
+
+  /* ------------------------------------------------------------------ */
+  /* tiny Web Audio synth (no audio files, no network)                  */
+  /* ------------------------------------------------------------------ */
+  let audioCtx = null;
+
+  function getAudio() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
+    return audioCtx;
+  }
+
+  function tone(freq, at, duration, level, type) {
+    const ctx = getAudio();
+    if (!ctx) return;
+    try {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, at);
+      gain.gain.setValueAtTime(0.0001, at);
+      gain.gain.exponentialRampToValueAtTime(level || 0.1, at + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(at);
+      osc.stop(at + duration + 0.05);
+    } catch (error) {
+      /* audio must never break the demo */
+    }
+  }
+
+  function playRingBurst() {
+    if (state.muted) return;
+    const ctx = getAudio();
+    if (!ctx) return;
+    const t = ctx.currentTime + 0.03;
+    tone(988, t, 0.22, 0.11, 'sine');
+    tone(784, t + 0.22, 0.3, 0.11, 'sine');
+    tone(988, t + 0.62, 0.22, 0.09, 'sine');
+    tone(784, t + 0.84, 0.34, 0.09, 'sine');
+  }
+
+  function stopRingtone() {
+    if (state.ringTimer) clearInterval(state.ringTimer);
+    state.ringTimer = null;
+  }
+
+  function startRingtone() {
+    stopRingtone();
+    if (state.muted) return;
+    playRingBurst();
+    state.ringTimer = setInterval(function () {
+      if (state.muted || !state.callActive || state.connected) return;
+      playRingBurst();
+    }, 1900);
+  }
+
+  function playChime() {
+    if (state.muted) return;
+    const ctx = getAudio();
+    if (!ctx) return;
+    const t = ctx.currentTime + 0.03;
+    [784, 988, 1175].forEach(function (freq, index) {
+      tone(freq, t + index * 0.14, 0.4, 0.14, 'triangle');
+    });
+  }
+
+  function playDeclineTone() {
+    if (state.muted) return;
+    const ctx = getAudio();
+    if (!ctx) return;
+    const t = ctx.currentTime + 0.03;
+    tone(330, t, 0.16, 0.1, 'sine');
+    tone(247, t + 0.16, 0.24, 0.1, 'sine');
+  }
+
+  /* unlock audio on the first user gesture */
+  window.addEventListener('pointerdown', function () {
+    const ctx = getAudio();
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(function () {});
+  }, { capture: true, once: true });
+  window.addEventListener('keydown', function () {
+    const ctx = getAudio();
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(function () {});
+  }, { capture: true, once: true });
+
+  /* ------------------------------------------------------------------ */
+  /* DOM helpers                                                        */
+  /* ------------------------------------------------------------------ */
+  const callOverlay = document.getElementById('callOverlay');
+  const phone = document.getElementById('phone');
+  const callHint = document.getElementById('callHint');
+  const callActions = document.getElementById('callActions');
+  const shareOverlay = document.getElementById('shareOverlay');
+  const toastEl = document.getElementById('toast');
+  const btnMute = document.getElementById('btnMute');
+  const captionBox = document.getElementById('captionBox');
+  const poster = document.getElementById('poster');
+
+  let toastTimer = null;
+  function showToast(text) {
+    toastEl.textContent = text;
+    toastEl.hidden = false;
+    requestAnimationFrame(function () { toastEl.classList.add('show'); });
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove('show');
+      setTimeout(function () { toastEl.hidden = true; }, 260);
+    }, 3200);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* incoming call                                                      */
+  /* ------------------------------------------------------------------ */
+  function startCall() {
+    clearTimeout(state.callbackTimer);
+    state.callbackTimer = null;
+    state.callActive = true;
+    state.connected = false;
+    phone.classList.remove('connected');
+    phone.classList.add('ringing');
+    callActions.style.opacity = '1';
+    callActions.style.pointerEvents = 'auto';
+    callHint.innerHTML = '邀请你视频通话<span class="dots"><i></i><i></i><i></i></span>';
+    callOverlay.hidden = false;
+    requestAnimationFrame(function () { callOverlay.classList.add('show'); });
+    startRingtone();
+  }
+
+  function hideCall() {
+    state.callActive = false;
+    stopRingtone();
+    callOverlay.classList.remove('show');
+    setTimeout(function () {
+      callOverlay.hidden = true;
+      phone.classList.remove('ringing', 'connected');
+    }, 260);
+  }
+
+  function acceptCall() {
+    if (!state.callActive || state.connected) return;
+    state.connected = true;
+    stopRingtone();
+    phone.classList.remove('ringing');
+    phone.classList.add('connected');
+    callActions.style.opacity = '0';
+    callActions.style.pointerEvents = 'none';
+    playChime();
+    let seconds = 0;
+    callHint.textContent = '已接听 · 00:00';
+    const timer = setInterval(function () {
+      seconds += 1;
+      callHint.textContent = '已接听 · 00:' + String(Math.min(seconds, 59)).padStart(2, '0');
+    }, 1000);
+    setTimeout(function () {
+      clearInterval(timer);
+      hideCall();
+      showToast('接听成功 · 已打开「分析水稻转录组数据」');
+      const card = document.getElementById('sessionCard');
+      card.classList.add('flash');
+      setTimeout(function () { card.classList.remove('flash'); }, 1700);
+    }, 1500);
+  }
+
+  function declineCall() {
+    if (!state.callActive || state.connected) return;
+    playDeclineTone();
+    hideCall();
+    showToast('已挂断 · 它说「已老实」🥺');
+    state.callbackTimer = setTimeout(startCall, 7000);
+  }
+
+  function laterCall() {
+    if (!state.callActive || state.connected) return;
+    hideCall();
+    showToast('已设置稍后回拨 · demo 中 8 秒后再次来电');
+    state.callbackTimer = setTimeout(startCall, 8000);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* share card                                                         */
+  /* ------------------------------------------------------------------ */
+  function currentCaption() {
+    const list = CAPTIONS[state.shareTab];
+    return list[state.captionIndex % list.length];
+  }
+
+  function openShare() {
+    clearTimeout(state.callbackTimer);
+    if (state.callActive) {
+      stopRingtone();
+      state.callActive = false;
+      callOverlay.classList.remove('show');
+      callOverlay.hidden = true;
+      phone.classList.remove('ringing', 'connected');
+    }
+    shareOverlay.hidden = false;
+    requestAnimationFrame(function () { shareOverlay.classList.add('show'); });
+    renderShare();
+  }
+
+  function closeShare() {
+    shareOverlay.classList.remove('show');
+    setTimeout(function () { shareOverlay.hidden = true; }, 240);
+  }
+
+  function renderShare() {
+    captionBox.textContent = currentCaption();
+    document.querySelectorAll('.tab').forEach(function (tab) {
+      tab.classList.toggle('active', tab.dataset.tab === state.shareTab);
+    });
+    drawPoster(currentCaption());
+  }
+
+  /* ---- canvas poster: 1080 x 1440 ---- */
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function wrapLines(ctx, text, maxWidth) {
+    const lines = [];
+    let line = '';
+    const noLineStart = '，。！？、；：,.!?;:）)】」』”’…~';
+    for (const ch of text) {
+      const candidate = line + ch;
+      if (ctx.measureText(candidate).width > maxWidth && line !== '' && !noLineStart.includes(ch)) {
+        lines.push(line);
+        line = ch;
+      } else {
+        line = candidate;
+      }
+    }
+    if (line !== '') lines.push(line);
+    return lines;
+  }
+
+  function drawPoster(caption) {
+    const ctx = poster.getContext('2d');
+    const W = poster.width;
+    const H = poster.height;
+    const FONT = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif';
+
+    /* background */
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#081226');
+    bg.addColorStop(0.5, '#122550');
+    bg.addColorStop(1, '#0b2f3a');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    /* soft glows */
+    function glow(x, y, r, color) {
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, color);
+      g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    glow(900, 140, 520, 'rgba(90, 169, 251, .30)');
+    glow(120, 1340, 560, 'rgba(124, 196, 255, .16)');
+
+    /* top bar */
+    ctx.textBaseline = 'middle';
+    ctx.font = '600 30px ' + FONT;
+    const pillText = '来电记录';
+    const pillWidth = ctx.measureText(pillText).width + 48;
+    ctx.fillStyle = 'rgba(255, 255, 255, .10)';
+    roundRect(ctx, 76, 66, pillWidth, 56, 28);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255, 255, 255, .88)';
+    ctx.textAlign = 'left';
+    ctx.fillText(pillText, 100, 95);
+
+    ctx.font = '500 28px ' + FONT;
+    ctx.fillStyle = 'rgba(255, 255, 255, .50)';
+    ctx.textAlign = 'right';
+    ctx.fillText('2026.12.31', W - 76, 95);
+
+    /* avatar with rings */
+    const cx = W / 2;
+    const cy = 320;
+    [250, 205, 165].forEach(function (r, i) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(125, 196, 255, ' + (0.24 - i * 0.07) + ')';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    });
+    const avatarGrad = ctx.createLinearGradient(cx - 100, cy - 100, cx + 100, cy + 100);
+    avatarGrad.addColorStop(0, '#6ab6ff');
+    avatarGrad.addColorStop(0.7, '#2563eb');
+    ctx.fillStyle = avatarGrad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 112, 0, Math.PI * 2);
+    ctx.fill();
+
+    /* 4-point sparkle on avatar */
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.moveTo(0, -46);
+    ctx.quadraticCurveTo(7, -8, 44, 0);
+    ctx.quadraticCurveTo(7, 8, 0, 46);
+    ctx.quadraticCurveTo(-7, 8, -44, 0);
+    ctx.quadraticCurveTo(-7, -8, 0, -46);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    /* small label */
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '500 32px ' + FONT;
+    ctx.fillStyle = 'rgba(255, 255, 255, .60)';
+    ctx.fillText('DeepSeek · 视频通话', cx, 620);
+
+    /* caption, wrapped */
+    ctx.textAlign = 'left';
+    ctx.font = '800 72px ' + FONT;
+    ctx.fillStyle = '#f8fafc';
+    const lines = wrapLines(ctx, caption, 900);
+    const lineHeight = 100;
+    const startY = lines.length >= 3 ? 700 : 750;
+    lines.forEach(function (line, index) {
+      ctx.fillText(line, (W - 900) / 2, startY + index * lineHeight);
+    });
+
+    /* stat cards */
+    const cardY = 1100;
+    const cardW = 280;
+    const cardH = 156;
+    const gap = 30;
+    const startX = (W - (cardW * 3 + gap * 2)) / 2;
+    const stats = [
+      ['本单耗时', '2 小时 13 分'],
+      ['完成时间', '00:42'],
+      ['AI 状态', '已老实'],
+    ];
+    stats.forEach(function (item, index) {
+      const x = startX + index * (cardW + gap);
+      ctx.fillStyle = 'rgba(255, 255, 255, .07)';
+      roundRect(ctx, x, cardY, cardW, cardH, 26);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, .13)';
+      ctx.lineWidth = 2;
+      roundRect(ctx, x, cardY, cardW, cardH, 26);
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.font = '500 28px ' + FONT;
+      ctx.fillStyle = 'rgba(255, 255, 255, .52)';
+      ctx.fillText(item[0], x + cardW / 2, cardY + 50);
+
+      ctx.font = '700 42px ' + FONT;
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillText(item[1], x + cardW / 2, cardY + 108);
+    });
+
+    /* footer */
+    ctx.textAlign = 'left';
+    ctx.font = '600 30px ' + FONT;
+    ctx.fillStyle = 'rgba(255, 255, 255, .55)';
+    ctx.fillText('dsh-answer-notifier', 76, H - 62);
+
+    ctx.textAlign = 'right';
+    ctx.font = '500 25px ' + FONT;
+    ctx.fillStyle = 'rgba(255, 255, 255, .38)';
+    ctx.fillText('github.com/AI4S-YB/dsh-answer-notifier', W - 76, H - 62);
+  }
+
+  async function copyCaption() {
+    const text = currentCaption();
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('文案已复制，去发吧 ✨');
+      return;
+    } catch (error) {
+      /* fall through to legacy copy */
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('文案已复制，去发吧 ✨');
+    } catch (error) {
+      showToast('复制失败，请手动选中文案');
+    }
+  }
+
+  function savePoster() {
+    try {
+      const link = document.createElement('a');
+      link.download = 'answer-notifier-share.png';
+      link.href = poster.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      showToast('战报已保存到本地');
+    } catch (error) {
+      showToast('保存失败，请右键图片另存为');
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* events                                                             */
+  /* ------------------------------------------------------------------ */
+  document.getElementById('btnRing').addEventListener('click', function () {
+    if (state.callActive) return;
+    startCall();
+  });
+  document.getElementById('btnAccept').addEventListener('click', acceptCall);
+  document.getElementById('btnDecline').addEventListener('click', declineCall);
+  document.getElementById('btnLater').addEventListener('click', laterCall);
+
+  document.getElementById('btnShare').addEventListener('click', openShare);
+  document.getElementById('btnShareClose').addEventListener('click', closeShare);
+  document.getElementById('btnCopy').addEventListener('click', copyCaption);
+  document.getElementById('btnSave').addEventListener('click', savePoster);
+  document.getElementById('btnShuffle').addEventListener('click', function () {
+    state.captionIndex += 1;
+    renderShare();
+  });
+  document.querySelectorAll('.tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      state.shareTab = tab.dataset.tab;
+      state.captionIndex = 0;
+      renderShare();
+    });
+  });
+  shareOverlay.addEventListener('click', function (event) {
+    if (event.target === shareOverlay) closeShare();
+  });
+
+  btnMute.addEventListener('click', function () {
+    state.muted = !state.muted;
+    btnMute.textContent = state.muted ? '🔕 铃声关' : '🔔 铃声开';
+    if (state.muted) {
+      stopRingtone();
+    } else if (state.callActive && !state.connected) {
+      startRingtone();
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !shareOverlay.hidden) closeShare();
+  });
+
+  /* initial state: ?state=share opens the share modal, ?state=idle skips the call */
+  const params = new URLSearchParams(window.location.search);
+  const initial = params.get('state');
+  if (initial === 'share') {
+    setTimeout(openShare, 260);
+  } else if (initial === 'idle') {
+    /* stay idle: use the buttons in the top bar */
+  } else {
+    setTimeout(startCall, 750);
+  }
+})();
+</script>
+</body>
+</html>

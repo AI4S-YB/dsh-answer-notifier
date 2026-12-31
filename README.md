@@ -6,11 +6,17 @@ A DeepSeek Harness (DSH) plugin that plays a short chime and shows a reminder ba
 
 *Preview illustration: the reminder banner shown at the top of the page when a background Session finishes.*
 
+![Answer notifier preview: an incoming video call from DeepSeek](https://raw.githubusercontent.com/AI4S-YB/dsh-answer-notifier/main/docs/demo-call.png)
+
+*Preview illustration: the playful DeepSeek video-call reminder for long or milestone background completions.*
+
 **Category:** Session & messages → Notifications and reminders (会话与消息 → 通知与提醒)
 
 ## Behavior
 
 - Watches the built-in Session status table. When a Session goes from running to idle, the plugin plays a three-note chime and adds a banner for that Session.
+- **Playful video-call reminder**: a long background run (10 minutes or more) or every third background completion (when you are not viewing that Session) arrives as an incoming **DeepSeek video call** overlay instead of the plain banner. **Accept** opens the Session, **Decline** shows "已老实", and **Later** calls back after one minute. Ordinary completions stay lightweight.
+- **帮我装一下 / Help me flex**: every reminder has a **装一下 / Flex** action. It opens a locally generated 1080×1440 share poster plus copyable captions for Moments, Rednote and group chat — with **copy caption**, **another**, and **save image** buttons. It is rendered entirely in the browser.
 - A completion in the Session that is the visible, focused main view is left to the conversation itself; it does not add a banner or play the chime. A completion in any other Session adds a banner, even when the page is visible and focused.
 - Banners stay until **View**, the close button, or the Session becoming the visible main view.
 - The trigger observes the run going idle rather than success, so failed, cancelled, and user-stopped runs also produce a reminder. The copy says the answer has ended and does not claim success.
@@ -24,7 +30,7 @@ A DeepSeek Harness (DSH) plugin that plays a short chime and shows a reminder ba
 ## Privacy
 
 - No telemetry, analytics, remote requests, or persistent storage. The plugin never reads or uploads message bodies.
-- It reads only the Session title, running/idle status, and open-view state that the page already keeps in memory.
+- It reads only the Session title, running/idle status, completion duration and open-view state that the page already keeps in memory. The share poster and captions use only generic timing data, not message content.
 - Nothing is sent to a model or to any third party.
 
 ## Requirements
@@ -59,6 +65,8 @@ dsh plugin --profile web add github:AI4S-YB/dsh-answer-notifier
 You can also open **Plugins** → **Add plugin** in the DeepSeek Harness Web UI and enter `github:AI4S-YB/dsh-answer-notifier`, or choose this directory for a local checkout install.
 
 There is no build step: the host half is a plain ESM module and the client half is a browser module loaded by DSH's module loader. After installing, enable the `dsh-answer-notifier` bundle if it is not enabled.
+
+Try the clickable concept demo locally by opening [`docs/demo-interactive.html`](docs/demo-interactive.html) in a browser.
 
 ## Notes
 

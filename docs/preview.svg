@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f0f6ff"/>
+      <stop offset="0.55" stop-color="#f7faff"/>
+      <stop offset="1" stop-color="#fbfdff"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#5aa9fb"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="26" flood-color="#1e3a8a" flood-opacity="0.14"/>
+    </filter>
+    <filter id="toastShadow" x="-20%" y="-40%" width="140%" height="200%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#0b1b33" flood-opacity="0.32"/>
+    </filter>
+    <filter id="blur1" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="60"/>
+    </filter>
+    <style>
+      .sans { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Helvetica Neue', Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <circle cx="1180" cy="20" r="220" fill="#cfe1ff" opacity="0.7" filter="url(#blur1)"/>
+  <circle cx="20" cy="720" r="200" fill="#e2dcff" opacity="0.6" filter="url(#blur1)"/>
+
+  <!-- Headline -->
+  <rect x="64" y="34" width="44" height="44" rx="12" fill="url(#brand)"/>
+  <g transform="translate(74,44)" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 9a6 6 0 0 1 12 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6Z"/>
+    <path d="M10 19a2 2 0 0 0 4 0"/>
+  </g>
+  <text x="122" y="61" class="sans" font-size="34" font-weight="800" fill="#0b1b33" letter-spacing="-0.5">Answer notifier</text>
+  <text x="123" y="92" class="sans" font-size="16" fill="#4b5d78">DeepSeek Harness 插件 · 后台会话结束时响铃，并在页面顶部提醒</text>
+
+  <rect x="916" y="36" width="300" height="40" rx="20" fill="#ffffff" stroke="#dbe6f5"/>
+  <circle cx="942" cy="56" r="5" fill="#34c759"/>
+  <text x="958" y="61" class="sans" font-size="13" fill="#40536c">无网络请求 · 无遥测 · 无持久化</text>
+
+  <!-- App window -->
+  <rect x="60" y="120" width="1160" height="560" rx="18" fill="#ffffff" stroke="#d9e3f0" filter="url(#shadow)"/>
+
+  <!-- Title bar -->
+  <path d="M78 120H1202A18 18 0 0 1 1220 138V164H60V138A18 18 0 0 1 78 120Z" fill="#fbfcfe"/>
+  <line x1="60" y1="164" x2="1220" y2="164" stroke="#e9eff6"/>
+  <circle cx="88" cy="143" r="5.5" fill="#ff6159"/>
+  <circle cx="106" cy="143" r="5.5" fill="#ffbd2e"/>
+  <circle cx="124" cy="143" r="5.5" fill="#28c840"/>
+
+  <!-- Sidebar -->
+  <path d="M60 164H310V662A18 18 0 0 1 292 680H78A18 18 0 0 1 60 662Z" fill="#f7f9fc"/>
+  <line x1="310" y1="164" x2="310" y2="680" stroke="#e9eff6"/>
+
+  <rect x="82" y="182" width="26" height="26" rx="8" fill="url(#brand)"/>
+  <path d="M95 187L97.2 192.8L103 195L97.2 197.2L95 203L92.8 197.2L87 195L92.8 192.8Z" fill="#ffffff"/>
+  <text x="118" y="200" class="sans" font-size="14" font-weight="700" fill="#1e293b">DeepSeek Harness</text>
+  <text x="84" y="244" class="sans" font-size="11" fill="#94a3b8" letter-spacing="1.5">会话</text>
+
+  <!-- Session rows -->
+  <rect x="74" y="254" width="224" height="46" rx="10" fill="#e8f1ff"/>
+  <rect x="88" y="268" width="15" height="12" rx="3.5" fill="#3b82f6"/>
+  <text x="114" y="272" class="sans" font-size="13.5" font-weight="600" fill="#1e40af">配置实验脚本</text>
+  <text x="114" y="290" class="sans" font-size="11" fill="#5b7bb5">当前会话</text>
+
+  <rect x="88" y="317" width="15" height="12" rx="3.5" fill="#cbd5e1"/>
+  <text x="114" y="322" class="sans" font-size="13.5" font-weight="500" fill="#334155">分析水稻转录组数据</text>
+  <text x="114" y="340" class="sans" font-size="11" fill="#64748b">刚刚结束</text>
+  <circle cx="283" cy="322" r="9" fill="#3b82f6" opacity="0.14"/>
+  <circle cx="283" cy="322" r="4.5" fill="#3b82f6"/>
+
+  <rect x="88" y="367" width="15" height="12" rx="3.5" fill="#cbd5e1"/>
+  <text x="114" y="372" class="sans" font-size="13.5" font-weight="500" fill="#475569">文献综述整理</text>
+  <text x="114" y="390" class="sans" font-size="11" fill="#94a3b8">2 小时前</text>
+
+  <rect x="88" y="417" width="15" height="12" rx="3.5" fill="#cbd5e1"/>
+  <text x="114" y="422" class="sans" font-size="13.5" font-weight="500" fill="#475569">蛋白质互作预测</text>
+  <text x="114" y="440" class="sans" font-size="11" fill="#94a3b8">昨天</text>
+
+  <rect x="88" y="467" width="15" height="12" rx="3.5" fill="#cbd5e1"/>
+  <text x="114" y="472" class="sans" font-size="13.5" font-weight="500" fill="#475569">实验数据清洗</text>
+  <text x="114" y="490" class="sans" font-size="11" fill="#94a3b8">周一</text>
+
+  <line x1="78" y1="624" x2="292" y2="624" stroke="#e9eff6"/>
+  <circle cx="92" cy="645" r="5" stroke="#94a3b8" stroke-width="1.6"/>
+  <circle cx="92" cy="645" r="1.8" fill="#94a3b8"/>
+  <text x="112" y="649" class="sans" font-size="12.5" fill="#64748b">设置</text>
+
+  <!-- Main header -->
+  <text x="342" y="197" class="sans" font-size="15.5" font-weight="600" fill="#1e293b">配置实验脚本</text>
+  <circle cx="1168" cy="190" r="11" fill="#e2e8f0"/>
+  <text x="1168" y="194" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#64748b">K</text>
+
+  <!-- Chat: user -->
+  <rect x="812" y="232" width="366" height="64" rx="16" fill="#eaf2ff"/>
+  <text x="838" y="258" class="sans" font-size="14.5" fill="#334155">帮我把差异表达分析的结果</text>
+  <text x="838" y="282" class="sans" font-size="14.5" fill="#334155">整理成表格。</text>
+
+  <!-- Chat: assistant -->
+  <rect x="342" y="314" width="30" height="30" rx="9" fill="url(#brand)"/>
+  <path d="M357 319L359.4 325.6L366 328L359.4 330.4L357 337L354.6 330.4L348 328L354.6 325.6Z" fill="#ffffff"/>
+  <text x="382" y="334" class="sans" font-size="12" fill="#64748b">DeepSeek</text>
+
+  <rect x="342" y="348" width="590" height="214" rx="16" fill="#fbfcfe" stroke="#e6eef8"/>
+  <text x="366" y="380" class="sans" font-size="14.5" fill="#334155">好的，已整理完成：</text>
+
+  <rect x="364" y="396" width="546" height="30" rx="8" fill="#eef4fc"/>
+  <text x="378" y="416" class="sans" font-size="12" fill="#64748b">基因</text>
+  <text x="560" y="416" class="sans" font-size="12" fill="#64748b">log2FC</text>
+  <text x="690" y="416" class="sans" font-size="12" fill="#64748b">padj</text>
+  <text x="800" y="416" class="sans" font-size="12" fill="#64748b">方向</text>
+
+  <text x="378" y="447" class="sans" font-size="13" fill="#334155">Os01g01234</text>
+  <text x="560" y="447" class="sans" font-size="13" fill="#334155">2.41</text>
+  <text x="690" y="447" class="sans" font-size="13" fill="#334155">0.003</text>
+  <rect x="790" y="431" width="42" height="22" rx="11" fill="#e7f8ec"/>
+  <text x="811" y="446" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#15803d">上调</text>
+
+  <line x1="378" y1="458" x2="896" y2="458" stroke="#edf2f8"/>
+
+  <text x="378" y="479" class="sans" font-size="13" fill="#334155">Os05g05678</text>
+  <text x="560" y="479" class="sans" font-size="13" fill="#334155">-1.87</text>
+  <text x="690" y="479" class="sans" font-size="13" fill="#334155">0.012</text>
+  <rect x="790" y="463" width="42" height="22" rx="11" fill="#fdecec"/>
+  <text x="811" y="478" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#dc2626">下调</text>
+
+  <line x1="378" y1="490" x2="896" y2="490" stroke="#edf2f8"/>
+
+  <text x="378" y="511" class="sans" font-size="13" fill="#334155">Os03g09012</text>
+  <text x="560" y="511" class="sans" font-size="13" fill="#334155">1.02</text>
+  <text x="690" y="511" class="sans" font-size="13" fill="#334155">0.041</text>
+  <rect x="790" y="495" width="42" height="22" rx="11" fill="#e7f8ec"/>
+  <text x="811" y="510" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#15803d">上调</text>
+
+  <text x="366" y="545" class="sans" font-size="12" fill="#64748b">共 3 个候选基因 · 已按 |log2FC| 排序</text>
+
+  <!-- Composer -->
+  <rect x="342" y="582" width="836" height="52" rx="16" fill="#fbfcfe" stroke="#dbe4f0"/>
+  <text x="366" y="614" class="sans" font-size="14" fill="#94a3b8">给 DeepSeek Harness 发消息…</text>
+  <circle cx="1150" cy="608" r="15" fill="#2563eb"/>
+  <path d="M1150 614V602M1144 607L1150 601L1156 607" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Reminder banner -->
+  <g filter="url(#toastShadow)">
+    <rect x="330" y="150" width="620" height="62" rx="16" fill="#172033" stroke="#31445f"/>
+    <g transform="translate(354,169)" stroke="#7cc4ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 9a6 6 0 0 1 12 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6Z"/>
+      <path d="M10 19a2 2 0 0 0 4 0"/>
+    </g>
+    <text x="392" y="187" class="sans" font-size="17" fill="#f1f5f9">「分析水稻转录组数据」回答已结束，快回来查看结果</text>
+    <text x="836" y="187" class="sans" font-size="17" font-weight="600" fill="#7cc4ff">查看</text>
+    <text x="900" y="188" class="sans" font-size="22" fill="#94a3b8">×</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="64" y="703" class="sans" font-size="12" fill="#8fa0b6">dsh-answer-notifier · DeepSeek Harness 插件 · MIT</text>
+  <text x="1216" y="703" text-anchor="end" class="sans" font-size="12" fill="#8fa0b6">github.com/AI4S-YB/dsh-answer-notifier</text>
+</svg>

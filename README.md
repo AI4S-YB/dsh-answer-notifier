@@ -2,6 +2,10 @@
 
 A DeepSeek Harness (DSH) plugin that plays a short chime and shows a reminder banner at the top of the DSH Web page when a run finishes in a Session you are not currently viewing. The banner names the finished Session and offers **View** to open it.
 
+![Answer notifier preview: a reminder banner at the top of the page](https://raw.githubusercontent.com/AI4S-YB/dsh-answer-notifier/main/docs/preview.png)
+
+*Preview illustration: the reminder banner shown at the top of the page when a background Session finishes.*
+
 **Category:** Session & messages → Notifications and reminders (会话与消息 → 通知与提醒)
 
 ## Behavior

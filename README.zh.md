@@ -4,6 +4,10 @@
 
 一个 DeepSeek Harness（DSH）插件：当某个 Session 的一轮运行结束、而你并没有正在查看该 Session 时，在 DSH Web 页面顶部显示提醒横幅并播放一段短提示音。横幅会显示结束的 Session 名称，并提供**查看**按钮直接打开它。
 
+![回答完成提醒插件预览：页面顶部的提醒横幅](https://raw.githubusercontent.com/AI4S-YB/dsh-answer-notifier/main/docs/preview.png)
+
+*示意图：后台 Session 结束时页面顶部显示的提醒横幅。*
+
 **能力分类：** 会话与消息 → 通知与提醒
 
 ## 行为

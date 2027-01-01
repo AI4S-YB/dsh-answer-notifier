@@ -255,6 +255,22 @@ window.__ModuleLoader__.load({
 
 .dsh-answer-avatar svg { width: 46px; height: 46px; }
 
+.dsh-answer-avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.dsh-answer-avatar-initial {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+}
+
 .dsh-answer-ring {
   position: absolute;
   width: 108px;
@@ -512,6 +528,226 @@ window.__ModuleLoader__.load({
 
 .dsh-answer-pager-share:hover { color: rgba(215, 227, 212, 0.85); }
 
+/* ---------- classic 90s pager shell (original design, no brand marks) ---------- */
+.dsh-answer-pager-shell {
+  position: relative;
+  width: 420px;
+  max-width: calc(100vw - 28px);
+  padding-bottom: 16px;
+  animation: dsh-answer-pager-vibrate 0.55s ease-in-out infinite;
+}
+
+.dsh-answer-pager-shell.dsh-answer-pager-connected { animation: none; }
+
+@keyframes dsh-answer-pager-vibrate {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  20% { transform: translate(-2px, 1px) rotate(-0.4deg); }
+  40% { transform: translate(2px, -1px) rotate(0.4deg); }
+  60% { transform: translate(-1px, -1px) rotate(-0.25deg); }
+  80% { transform: translate(1px, 1px) rotate(0.25deg); }
+}
+
+.dsh-answer-pager-clip {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 0;
+  width: 168px;
+  height: 46px;
+  border-radius: 0 0 16px 16px;
+  background: linear-gradient(180deg, #1c1f23, #090a0c);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: translateX(-50%);
+}
+
+.dsh-answer-pager-casing {
+  position: relative;
+  z-index: 1;
+  padding: 20px 24px 18px;
+  border-radius: 28px 28px 36px 36px;
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 4px 4px,
+    linear-gradient(155deg, #3a3f46 0%, #1b1e23 34%, #0c0e11 68%, #20242a 100%);
+  box-shadow:
+    0 36px 80px rgba(0, 0, 0, 0.6),
+    0 2px 0 rgba(255, 255, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.65);
+}
+
+.dsh-answer-pager-chrome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+  color: #8b949f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.dsh-answer-pager-led {
+  width: 7px;
+  height: 7px;
+  margin-right: 2px;
+  border-radius: 50%;
+  background: #ff3b30;
+  box-shadow: 0 0 8px rgba(255, 59, 48, 0.9);
+  animation: dsh-answer-led-blink 1s steps(2, end) infinite;
+}
+
+.dsh-answer-pager-connected .dsh-answer-pager-led {
+  background: #30d158;
+  box-shadow: 0 0 8px rgba(48, 209, 88, 0.8);
+  animation: none;
+}
+
+@keyframes dsh-answer-led-blink {
+  0%, 45% { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
+}
+
+.dsh-answer-pager-model { margin-left: auto; font-weight: 600; letter-spacing: 1px; color: #6f7882; }
+
+.dsh-answer-pager-bezel {
+  margin-top: 14px;
+  padding: 11px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #30353b, #0f1114);
+  box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.dsh-answer-pager-lcd {
+  position: relative;
+  min-height: 190px;
+  overflow: hidden;
+  padding: 14px 16px 12px;
+  border-radius: 9px;
+  color: #1d2b18;
+  background: linear-gradient(160deg, #b9c8a6 0%, #9eaf89 48%, #8b9e76 100%);
+  box-shadow: inset 0 3px 12px rgba(0, 0, 0, 0.52), inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+  font-family: 'Courier New', ui-monospace, 'PingFang SC', 'Hiragino Sans GB', monospace;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.dsh-answer-pager-lcd::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(20, 36, 16, 0.07) 0 1px, transparent 1px 3px);
+}
+
+.dsh-answer-pager-lcd > * { position: relative; z-index: 1; }
+
+.dsh-answer-pager-lcd-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  opacity: 0.78;
+}
+
+.dsh-answer-pager-caller-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+
+.dsh-answer-pager-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  overflow: hidden;
+  border: 2px solid rgba(29, 43, 24, 0.55);
+  border-radius: 9px;
+  background: #7f946c;
+  color: rgba(29, 43, 24, 0.82);
+  font-size: 22px;
+  font-weight: 800;
+  object-fit: cover;
+}
+
+img.dsh-answer-pager-avatar {
+  background: #b9c8a6;
+  filter: grayscale(1) contrast(1.25) brightness(0.92);
+  mix-blend-mode: multiply;
+}
+
+.dsh-answer-pager-caller-name {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.dsh-answer-pager-text {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.dsh-answer-pager-keys {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 9px;
+  margin-top: 13px;
+  padding: 0 2px;
+}
+
+.dsh-answer-pager-key {
+  border: 0;
+  border-radius: 11px;
+  padding: 11px 6px;
+  background: linear-gradient(180deg, #cfc7ab 0%, #aba287 55%, #92896f 100%);
+  color: #1d1c17;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #5c5644, 0 6px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.dsh-answer-pager-key:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #5c5644, 0 3px 6px rgba(0, 0, 0, 0.35);
+}
+
+.dsh-answer-pager-key.dsh-answer-pager-key-green {
+  background: linear-gradient(180deg, #b9de9f 0%, #8dbb78 55%, #6f9a5d 100%);
+  box-shadow: 0 3px 0 #3f5d35, 0 6px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.dsh-answer-pager-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 0 4px;
+}
+
+.dsh-answer-pager-bottom .dsh-answer-pager-share { color: rgba(215, 227, 212, 0.55); }
+
+.dsh-answer-pager-speaker { display: flex; align-items: center; gap: 3px; }
+
+.dsh-answer-pager-speaker i {
+  display: block;
+  width: 3px;
+  height: 13px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.5);
+  transform: skewX(-18deg);
+}
+
 /* ---------- toast ---------- */
 .dsh-answer-toast {
   position: fixed;
@@ -620,6 +856,67 @@ window.__ModuleLoader__.load({
 .dsh-answer-settings-chip button:hover { opacity: 1; }
 .dsh-answer-settings-add { display: flex; gap: 6px; margin-top: 8px; }
 .dsh-answer-settings-add .dsh-answer-settings-input { flex: 1; min-width: 0; }
+.dsh-answer-settings-callers { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.dsh-answer-settings-caller-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(127, 140, 160, 0.08);
+}
+.dsh-answer-caller-thumb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #64748b;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.dsh-answer-caller-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dsh-answer-caller-row-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dsh-answer-mini-btn {
+  padding: 4px 8px;
+  border: 1px solid rgba(127, 140, 160, 0.35);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0.85;
+}
+.dsh-answer-mini-btn:hover { opacity: 1; background: rgba(127, 140, 160, 0.12); }
+.dsh-answer-caller-add { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.dsh-answer-caller-add .dsh-answer-settings-input { flex: 1; min-width: 120px; }
+.dsh-answer-caller-add-thumb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: rgba(127, 140, 160, 0.2);
+  color: inherit;
+  font-size: 16px;
+}
+.dsh-answer-caller-add-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dsh-answer-settings-error { margin-top: 6px; color: #dc2626; font-size: 12px; }
 .dsh-answer-settings-preview { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
 .dsh-answer-settings-preview-note { font-size: 12px; opacity: 0.55; }
 .dsh-answer-settings-footer { margin-top: 12px; font-size: 12px; opacity: 0.5; }
@@ -1033,10 +1330,14 @@ window.__ModuleLoader__.load({
         'theme.pager': 'BP 机 · 寻呼机',
         'section.caller': '来电显示',
         'caller.label': '呼叫者名称',
-        'caller.hint': '可添加多个名字；默认随机显示，也可以固定或轮流。',
+        'caller.hint': '每个呼叫者都可以设置名字和头像；默认随机显示，也可以固定或轮流。',
         'caller.placeholder': '输入名字，例如 老板',
         'caller.add': '添加',
         'caller.remove': '移除 {name}',
+        'caller.chooseAvatar': '选择头像',
+        'caller.changeAvatar': '换头像',
+        'caller.avatarError': '图片读取失败，请换一张图片',
+        'caller.avatarLimit': '图片不能超过 4 MB',
         'caller.mode.label': '显示方式',
         'caller.mode.random': '随机（默认）',
         'caller.mode.round': '按顺序轮换',
@@ -1065,10 +1366,14 @@ window.__ModuleLoader__.load({
         'theme.pager': 'BP pager',
         'section.caller': 'Caller ID',
         'caller.label': 'Caller names',
-        'caller.hint': 'Add several names; shown at random by default, or fixed / in order.',
+        'caller.hint': 'Give each caller a name and an avatar; shown at random by default, or fixed / in order.',
         'caller.placeholder': 'A name, e.g. Boss',
         'caller.add': 'Add',
         'caller.remove': 'Remove {name}',
+        'caller.chooseAvatar': 'Choose avatar',
+        'caller.changeAvatar': 'Change avatar',
+        'caller.avatarError': 'Could not read that image — try another one',
+        'caller.avatarLimit': 'Image must be under 4 MB',
         'caller.mode.label': 'Show as',
         'caller.mode.random': 'Random (default)',
         'caller.mode.round': 'In order',
@@ -1080,26 +1385,58 @@ window.__ModuleLoader__.load({
       },
     };
 
-    const DEFAULT_CALLERS = ['DeepSeek', '老板', '导师', '10086'];
+    const DEFAULT_CALLER_NAMES = ['DeepSeek', '老板', '导师', '10086'];
     const AUTOMATION_MODES = ['off', 'end', 'normal'];
     const THEMES = ['call', 'pager'];
     const CALLER_MODES = ['random', 'round', 'fixed'];
 
+    function initialOf(name) {
+      const chars = Array.from(String(name || 'DeepSeek').trim());
+      return (chars[0] || 'D').toUpperCase();
+    }
+
+    function callerGradient(name) {
+      if (name === 'DeepSeek') return 'linear-gradient(140deg, #6ab6ff, #2563eb)';
+      let hue = 0;
+      for (const ch of String(name || 'DeepSeek')) hue = (hue * 31 + ch.codePointAt(0)) % 360;
+      return 'linear-gradient(140deg, hsl(' + hue + ', 82%, 64%), hsl(' + ((hue + 32) % 360) + ', 70%, 44%))';
+    }
+
+    function normalizeCallers(parsed) {
+      let raw = null;
+      if (Array.isArray(parsed?.callers)) {
+        raw = parsed.callers;
+      } else if (Array.isArray(parsed?.callerNames)) {
+        raw = parsed.callerNames.map(name => ({ name }));
+      }
+      if (raw === null) raw = DEFAULT_CALLER_NAMES.map(name => ({ name }));
+
+      const out = [];
+      for (const item of raw) {
+        const rawName = typeof item === 'string' ? item : item?.name;
+        if (typeof rawName !== 'string') continue;
+        const name = rawName.trim().slice(0, 24);
+        if (name === '' || out.some(caller => caller.name === name)) continue;
+        let avatar = null;
+        if (typeof item?.avatar === 'string'
+          && /^data:image\//.test(item.avatar)
+          && item.avatar.length <= 350000) {
+          avatar = item.avatar;
+        }
+        out.push({ name, avatar });
+        if (out.length >= 12) break;
+      }
+      return out.length > 0 ? out : [{ name: 'DeepSeek', avatar: null }];
+    }
+
     function normalizePrefs(parsed) {
       const p = parsed !== null && typeof parsed === 'object' ? parsed : {};
-      const names = Array.isArray(p.callerNames)
-        ? p.callerNames
-          .filter(name => typeof name === 'string' && name.trim() !== '')
-          .map(name => name.trim().slice(0, 24))
-          .filter((name, index, list) => list.indexOf(name) === index)
-          .slice(0, 12)
-        : DEFAULT_CALLERS.slice();
       return {
         muted: p.muted === true,
         regularEnabled: p.regularEnabled !== false,
         automationMode: AUTOMATION_MODES.includes(p.automationMode) ? p.automationMode : 'end',
         theme: THEMES.includes(p.theme) ? p.theme : 'call',
-        callerNames: names.length > 0 ? names : ['DeepSeek'],
+        callers: normalizeCallers(p),
         callerMode: CALLER_MODES.includes(p.callerMode) ? p.callerMode : 'random',
       };
     }
@@ -1406,7 +1743,7 @@ window.__ModuleLoader__.load({
     }
 
     /** Renders a 1080 x 1440 share poster onto the given canvas. */
-    function drawPoster(canvas, { caption, durationText, timeText, completedAt, caller, theme, tf }) {
+    function drawPoster(canvas, { caption, durationText, timeText, completedAt, caller, theme, avatarImage, tf }) {
       const ctx = canvas.getContext('2d');
       if (ctx === null) return;
       const W = canvas.width;
@@ -1458,26 +1795,37 @@ window.__ModuleLoader__.load({
         ctx.lineWidth = 2;
         ctx.stroke();
       });
-      const avatarGrad = ctx.createLinearGradient(cx - 100, cy - 100, cx + 100, cy + 100);
-      avatarGrad.addColorStop(0, pagerTheme ? '#86efac' : '#6ab6ff');
-      avatarGrad.addColorStop(0.7, pagerTheme ? '#16a34a' : '#2563eb');
-      ctx.fillStyle = avatarGrad;
-      ctx.beginPath();
-      ctx.arc(cx, cy, 112, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.moveTo(0, -46);
-      ctx.quadraticCurveTo(7, -8, 44, 0);
-      ctx.quadraticCurveTo(7, 8, 0, 46);
-      ctx.quadraticCurveTo(-7, 8, -44, 0);
-      ctx.quadraticCurveTo(-7, -8, 0, -46);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
+      const radius = 112;
+      if (avatarImage && avatarImage.width > 0 && avatarImage.height > 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+        const min = Math.min(avatarImage.width, avatarImage.height);
+        const sx = (avatarImage.width - min) / 2;
+        const sy = (avatarImage.height - min) / 2;
+        ctx.drawImage(avatarImage, sx, sy, min, min, cx - radius, cy - radius, radius * 2, radius * 2);
+        ctx.restore();
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+      } else {
+        const avatarGrad = ctx.createLinearGradient(cx - 100, cy - 100, cx + 100, cy + 100);
+        avatarGrad.addColorStop(0, pagerTheme ? '#86efac' : '#6ab6ff');
+        avatarGrad.addColorStop(0.7, pagerTheme ? '#16a34a' : '#2563eb');
+        ctx.fillStyle = avatarGrad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 104px ' + FONT;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(initialOf(caller), cx, cy + 4);
+      }
 
       ctx.textAlign = 'center';
       ctx.font = '500 32px ' + FONT;
@@ -1553,6 +1901,8 @@ window.__ModuleLoader__.load({
     function CallView({ call, tf, sounds, onAccept, onDecline, onLater, onShare }) {
       const [connected, setConnected] = useState(false);
       const [seconds, setSeconds] = useState(0);
+      const caller = call.caller || 'DeepSeek';
+      const callerAvatar = typeof call.callerAvatar === 'string' && call.callerAvatar !== '' ? call.callerAvatar : null;
 
       useEffect(() => {
         if (!connected) return undefined;
@@ -1578,13 +1928,19 @@ window.__ModuleLoader__.load({
               h('i'), h('i'), h('i'), h('i'))),
           h('div', { className: 'dsh-answer-call-top' },
             h('div', { className: 'dsh-answer-call-label' }, tf('call.label')),
-            h('div', { className: 'dsh-answer-caller-name' }, call.caller || 'DeepSeek'),
+            h('div', { className: 'dsh-answer-caller-name' }, caller),
             h('div', { className: 'dsh-answer-caller-sub' }, tf('call.sub'))),
           h('div', { className: 'dsh-answer-avatar-wrap' },
             h('span', { className: 'dsh-answer-ring r1' }),
             h('span', { className: 'dsh-answer-ring r2' }),
             h('span', { className: 'dsh-answer-ring r3' }),
-            h('div', { className: 'dsh-answer-avatar' }, BELL)),
+            h('div', {
+              className: 'dsh-answer-avatar' + (callerAvatar ? ' dsh-answer-avatar-has-image' : ''),
+              style: callerAvatar ? undefined : { background: callerGradient(caller) },
+            },
+            callerAvatar
+              ? h('img', { className: 'dsh-answer-avatar-img', src: callerAvatar, alt: '' })
+              : h('span', { className: 'dsh-answer-avatar-initial' }, initialOf(caller)))),
           h('div', { className: 'dsh-answer-call-hint' },
             connected
               ? tf('call.connected') + ' · 00:' + String(Math.min(seconds, 59)).padStart(2, '0')
@@ -1614,6 +1970,7 @@ window.__ModuleLoader__.load({
     function PagerView({ call, tf, sounds, onAccept, onDecline, onLater, onShare }) {
       const [connected, setConnected] = useState(false);
       const caller = call.caller || 'DeepSeek';
+      const callerAvatar = typeof call.callerAvatar === 'string' && call.callerAvatar !== '' ? call.callerAvatar : null;
       const timeText = formatTime(call.completedAt);
       const title = typeof call.title === 'string' && call.title !== '' ? call.title : undefined;
 
@@ -1626,29 +1983,39 @@ window.__ModuleLoader__.load({
 
       return h('div', { className: 'dsh-answer-call-overlay' },
         h('div', {
-          className: 'dsh-answer-pager' + (connected ? ' dsh-answer-pager-connected' : ''),
+          className: 'dsh-answer-pager-shell' + (connected ? ' dsh-answer-pager-connected' : ''),
           role: 'dialog',
           'aria-label': tf('pager.label'),
         },
-        h('div', { className: 'dsh-answer-pager-top' },
-          h('span', { className: 'dsh-answer-pager-brand' }, tf('pager.label')),
-          h('span', { className: 'dsh-answer-pager-signal', 'aria-hidden': true },
-            h('i'), h('i'), h('i'), h('i'))),
-        h('div', { className: 'dsh-answer-pager-screen' },
-          h('div', { className: 'dsh-answer-pager-meta' },
-            h('span', null, '● ' + tf('pager.ringing')),
-            h('span', null, timeText)),
-          h('div', { className: 'dsh-answer-pager-big' }, tf('pager.caller', { caller })),
-          h('div', { className: 'dsh-answer-pager-body' },
-            title === undefined ? tf('pager.body') : '「' + title + '」' + tf('pager.body')),
-          h('div', { className: 'dsh-answer-pager-meta' },
-            h('span', null, tf('pager.meta', { time: timeText })))),
-        h('div', { className: 'dsh-answer-pager-actions' },
-          h('button', { type: 'button', className: 'dsh-answer-pager-btn dsh-answer-pager-call', onClick: accept },
-            connected ? tf('pager.connected') : tf('pager.call')),
-          h('button', { type: 'button', className: 'dsh-answer-pager-btn', onClick: onDecline }, tf('call.decline')),
-          h('button', { type: 'button', className: 'dsh-answer-pager-btn', onClick: () => onLater(call) }, tf('pager.later'))),
-        h('button', { type: 'button', className: 'dsh-answer-pager-share', onClick: onShare }, tf('pager.share'))));
+          h('div', { className: 'dsh-answer-pager-clip', 'aria-hidden': true }),
+          h('div', { className: 'dsh-answer-pager-casing' },
+            h('div', { className: 'dsh-answer-pager-chrome' },
+              h('span', { className: 'dsh-answer-pager-led', 'aria-hidden': true }),
+              h('span', { className: 'dsh-answer-pager-brand' }, 'DSH PAGER'),
+              h('span', { className: 'dsh-answer-pager-model' }, 'ANSWER · 96')),
+            h('div', { className: 'dsh-answer-pager-bezel' },
+              h('div', { className: 'dsh-answer-pager-lcd' },
+                h('div', { className: 'dsh-answer-pager-lcd-meta' },
+                  h('span', null, tf('pager.ringing')),
+                  h('span', null, timeText)),
+                h('div', { className: 'dsh-answer-pager-caller-row' },
+                  callerAvatar
+                    ? h('img', { className: 'dsh-answer-pager-avatar', src: callerAvatar, alt: '' })
+                    : h('span', { className: 'dsh-answer-pager-avatar dsh-answer-pager-initial' }, initialOf(caller)),
+                  h('div', { className: 'dsh-answer-pager-caller-name' }, tf('pager.caller', { caller }))),
+                h('div', { className: 'dsh-answer-pager-text' },
+                  title === undefined ? tf('pager.body') : '「' + title + '」' + tf('pager.body')),
+                h('div', { className: 'dsh-answer-pager-lcd-meta' },
+                  h('span', null, tf('pager.meta', { time: timeText })),
+                  h('span', null, connected ? '✓' : '1/1')))),
+            h('div', { className: 'dsh-answer-pager-keys' },
+              h('button', { type: 'button', className: 'dsh-answer-pager-key dsh-answer-pager-key-green', onClick: accept },
+                connected ? tf('pager.connected') : tf('pager.call')),
+              h('button', { type: 'button', className: 'dsh-answer-pager-key', onClick: onDecline }, tf('call.decline')),
+              h('button', { type: 'button', className: 'dsh-answer-pager-key', onClick: () => onLater(call) }, tf('pager.later'))),
+            h('div', { className: 'dsh-answer-pager-bottom' },
+              h('button', { type: 'button', className: 'dsh-answer-pager-share', onClick: onShare }, tf('pager.share')),
+              h('span', { className: 'dsh-answer-pager-speaker', 'aria-hidden': true }, h('i'), h('i'), h('i'))))));
     }
 
     function ShareModal({ data, tf, onClose, showToast }) {
@@ -1658,22 +2025,37 @@ window.__ModuleLoader__.load({
       const durationText = formatDuration(data.durationMs, tf);
       const timeText = formatTime(data.completedAt);
       const caller = data.caller || 'DeepSeek';
+      const callerAvatar = typeof data.callerAvatar === 'string' && data.callerAvatar !== '' ? data.callerAvatar : null;
       const theme = data.theme === 'pager' ? 'pager' : 'call';
       const caption = tf('cap.' + tab + '.' + (index % CAPTION_COUNT), { duration: durationText, time: timeText, caller });
 
       useEffect(() => {
         const canvas = canvasRef.current;
-        if (canvas === null) return;
-        drawPoster(canvas, {
-          caption,
-          durationText,
-          timeText,
-          completedAt: data.completedAt,
-          caller,
-          theme,
-          tf,
-        });
-      }, [caption, durationText, timeText, data.completedAt, caller, theme, tf]);
+        if (canvas === null) return undefined;
+        let cancelled = false;
+        const render = (avatarImage) => {
+          if (cancelled) return;
+          drawPoster(canvas, {
+            caption,
+            durationText,
+            timeText,
+            completedAt: data.completedAt,
+            caller,
+            theme,
+            avatarImage,
+            tf,
+          });
+        };
+        if (callerAvatar !== null) {
+          const image = new Image();
+          image.onload = () => render(image);
+          image.onerror = () => render(null);
+          image.src = callerAvatar;
+          return () => { cancelled = true; };
+        }
+        render(null);
+        return () => { cancelled = true; };
+      }, [caption, durationText, timeText, data.completedAt, caller, callerAvatar, theme, tf]);
 
       useEffect(() => {
         const onKey = (event) => { if (event.key === 'Escape') onClose(); };
@@ -1762,7 +2144,9 @@ window.__ModuleLoader__.load({
 
     function BundleSettings({ subject, usePrefs, updatePrefs, preview, t }) {
       const prefs = usePrefs(snapshot => snapshot);
-      const [draft, setDraft] = useState('');
+      const [draftName, setDraftName] = useState('');
+      const [draftAvatar, setDraftAvatar] = useState(null);
+      const [avatarError, setAvatarError] = useState('');
 
       if (subject === undefined || subject.kind !== 'bundle' || subject.pkg?.name !== 'dsh-answer-notifier') {
         return null;
@@ -1772,22 +2156,77 @@ window.__ModuleLoader__.load({
       const regularEnabled = prefs?.regularEnabled !== false;
       const automationMode = prefs?.automationMode || 'end';
       const theme = prefs?.theme === 'pager' ? 'pager' : 'call';
-      const callerNames = Array.isArray(prefs?.callerNames) && prefs.callerNames.length > 0
-        ? prefs.callerNames
-        : ['DeepSeek'];
+      const callers = Array.isArray(prefs?.callers) && prefs.callers.length > 0
+        ? prefs.callers
+        : [{ name: 'DeepSeek', avatar: null }];
       const callerMode = prefs?.callerMode || 'random';
 
-      const addCaller = () => {
-        const name = draft.trim().slice(0, 24);
-        if (name === '') return;
-        if (!callerNames.includes(name) && callerNames.length < 12) {
-          updatePrefs({ callerNames: [...callerNames, name] });
+      const loadAvatar = (file, done) => {
+        if (!file) return;
+        if (typeof file.type === 'string' && file.type !== '' && !file.type.startsWith('image/')) {
+          setAvatarError(t('caller.avatarError'));
+          return;
         }
-        setDraft('');
+        if (file.size > 4 * 1024 * 1024) {
+          setAvatarError(t('caller.avatarLimit'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const image = new Image();
+          image.onload = () => {
+            try {
+              const size = 128;
+              const canvas = document.createElement('canvas');
+              canvas.width = size;
+              canvas.height = size;
+              const context = canvas.getContext('2d');
+              if (context === null) throw new Error('canvas');
+              const width = image.width || size;
+              const height = image.height || size;
+              const min = Math.min(width, height);
+              const sx = (width - min) / 2;
+              const sy = (height - min) / 2;
+              context.fillStyle = '#0f172a';
+              context.fillRect(0, 0, size, size);
+              context.drawImage(image, sx, sy, min, min, 0, 0, size, size);
+              let dataUrl;
+              try {
+                dataUrl = canvas.toDataURL('image/png');
+              } catch {
+                dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+              }
+              setAvatarError('');
+              done(dataUrl);
+            } catch {
+              setAvatarError(t('caller.avatarError'));
+            }
+          };
+          image.onerror = () => setAvatarError(t('caller.avatarError'));
+          image.src = String(reader.result);
+        };
+        reader.onerror = () => setAvatarError(t('caller.avatarError'));
+        reader.readAsDataURL(file);
+      };
+
+      const addCaller = () => {
+        const name = draftName.trim().slice(0, 24);
+        if (name === '') return;
+        if (!callers.some(caller => caller.name === name) && callers.length < 12) {
+          updatePrefs({ callers: [...callers, { name, avatar: draftAvatar || null }] });
+          setDraftName('');
+          setDraftAvatar(null);
+          setAvatarError('');
+        }
       };
       const removeCaller = (name) => {
-        if (callerNames.length <= 1) return;
-        updatePrefs({ callerNames: callerNames.filter(item => item !== name) });
+        if (callers.length <= 1) return;
+        updatePrefs({ callers: callers.filter(item => item.name !== name) });
+      };
+      const setCallerAvatar = (name, avatar) => {
+        updatePrefs({
+          callers: callers.map(item => (item.name === name ? { name: item.name, avatar } : item)),
+        });
       };
 
       return h('div', { className: 'dsh-answer-settings' },
@@ -1848,24 +2287,46 @@ window.__ModuleLoader__.load({
           h('div', { className: 'dsh-answer-settings-copy' },
             h('div', { className: 'dsh-answer-settings-label' }, t('caller.label')),
             h('div', { className: 'dsh-answer-settings-hint' }, t('caller.hint'))),
-          h('div', { className: 'dsh-answer-settings-chips' },
-            callerNames.map(name => h('span', { key: name, className: 'dsh-answer-settings-chip' },
-              name,
-              callerNames.length > 1
+          h('div', { className: 'dsh-answer-settings-callers' },
+            callers.map(caller => h('div', { key: caller.name, className: 'dsh-answer-settings-caller-row' },
+              h('span', {
+                className: 'dsh-answer-caller-thumb',
+                style: caller.avatar ? undefined : { background: callerGradient(caller.name) },
+              },
+              caller.avatar
+                ? h('img', { src: caller.avatar, alt: '' })
+                : initialOf(caller.name)),
+              h('span', { className: 'dsh-answer-caller-row-name' }, caller.name),
+              h('label', { className: 'dsh-answer-mini-btn' },
+                t('caller.changeAvatar'),
+                h('input', {
+                  type: 'file',
+                  accept: 'image/*',
+                  style: { display: 'none' },
+                  onChange: (event) => {
+                    const file = event.target.files && event.target.files[0];
+                    loadAvatar(file, avatar => setCallerAvatar(caller.name, avatar));
+                    event.target.value = '';
+                  },
+                })),
+              callers.length > 1
                 ? h('button', {
                   type: 'button',
-                  'aria-label': t('caller.remove', { name }),
-                  onClick: () => removeCaller(name),
+                  className: 'dsh-answer-mini-btn',
+                  'aria-label': t('caller.remove', { name: caller.name }),
+                  onClick: () => removeCaller(caller.name),
                 }, '×')
                 : null))),
-          h('div', { className: 'dsh-answer-settings-add' },
+          h('div', { className: 'dsh-answer-caller-add' },
+            h('span', { className: 'dsh-answer-caller-add-thumb' },
+              draftAvatar ? h('img', { src: draftAvatar, alt: '' }) : '+'),
             h('input', {
               className: 'dsh-answer-settings-input',
               type: 'text',
-              value: draft,
+              value: draftName,
               placeholder: t('caller.placeholder'),
               maxLength: 24,
-              onChange: (event) => setDraft(event.target.value),
+              onChange: (event) => setDraftName(event.target.value),
               onKeyDown: (event) => {
                 if (event.key === 'Enter') {
                   event.preventDefault();
@@ -1873,12 +2334,27 @@ window.__ModuleLoader__.load({
                 }
               },
             }),
+            h('label', { className: 'dsh-answer-mini-btn' },
+              draftAvatar ? t('caller.changeAvatar') : t('caller.chooseAvatar'),
+              h('input', {
+                type: 'file',
+                accept: 'image/*',
+                style: { display: 'none' },
+                onChange: (event) => {
+                  const file = event.target.files && event.target.files[0];
+                  loadAvatar(file, avatar => setDraftAvatar(avatar));
+                  event.target.value = '';
+                },
+              })),
             h('button', {
-              className: 'dsh-answer-btn',
+              className: 'dsh-answer-btn dsh-answer-btn-primary',
               type: 'button',
-              disabled: draft.trim() === '',
+              disabled: draftName.trim() === '',
               onClick: addCaller,
-            }, t('caller.add')))),
+            }, t('caller.add'))),
+          avatarError !== ''
+            ? h('div', { className: 'dsh-answer-settings-error', role: 'alert' }, avatarError)
+            : null),
         h('div', { className: 'dsh-answer-settings-card' },
           h('div', { className: 'dsh-answer-settings-copy' },
             h('div', { className: 'dsh-answer-settings-label' }, t('caller.mode.label'))),
@@ -2012,14 +2488,16 @@ window.__ModuleLoader__.load({
 
         const chooseCaller = () => {
           const p = prefs.getSnapshot();
-          const names = Array.isArray(p.callerNames) && p.callerNames.length > 0 ? p.callerNames : ['DeepSeek'];
-          if (p.callerMode === 'fixed') return names[0];
+          const callers = Array.isArray(p.callers) && p.callers.length > 0
+            ? p.callers
+            : [{ name: 'DeepSeek', avatar: null }];
+          if (p.callerMode === 'fixed') return callers[0];
           if (p.callerMode === 'round') {
-            const name = names[callerRound % names.length];
+            const caller = callers[callerRound % callers.length];
             callerRound += 1;
-            return name;
+            return caller;
           }
-          return names[Math.floor(Math.random() * names.length)];
+          return callers[Math.floor(Math.random() * callers.length)];
         };
 
         const goalActiveOf = (summary) => summary?.projectionValues?.goal?.goal?.phase === 'active';
@@ -2066,6 +2544,7 @@ window.__ModuleLoader__.load({
             completedAt: data.completedAt,
             title: data.title,
             caller: data.caller,
+            callerAvatar: data.callerAvatar,
             theme: data.theme,
           });
         };
@@ -2082,12 +2561,14 @@ window.__ModuleLoader__.load({
         const previewReminder = () => {
           sounds.stopRing();
           calls.set(null);
+          const callerInfo = chooseCaller();
           calls.set({
             preview: true,
             title: tf('preview.title'),
             durationMs: 2 * 60 * 60 * 1000 + 13 * 60 * 1000,
             completedAt: Date.now(),
-            caller: chooseCaller(),
+            caller: callerInfo.name,
+            callerAvatar: callerInfo.avatar || null,
             theme: prefs.getSnapshot().theme,
           });
         };
@@ -2181,12 +2662,14 @@ window.__ModuleLoader__.load({
               if (suppressed) continue;
 
               const title = summary?.displayTitle;
+              const callerInfo = chooseCaller();
               const data = {
                 sessionId,
                 title: title === undefined || title === sessionId ? undefined : title,
                 durationMs,
                 completedAt,
-                caller: chooseCaller(),
+                caller: callerInfo.name,
+                callerAvatar: callerInfo.avatar || null,
                 theme: p.theme,
               };
 

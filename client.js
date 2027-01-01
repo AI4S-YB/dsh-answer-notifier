@@ -218,9 +218,13 @@ window.__ModuleLoader__.load({
 
 .dsh-answer-caller-name {
   margin-top: 10px;
+  padding: 0 12px;
   font-size: 34px;
   font-weight: 800;
   letter-spacing: -0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .dsh-answer-caller-sub {
@@ -374,6 +378,140 @@ window.__ModuleLoader__.load({
 
 .dsh-answer-call-share:hover { background: rgba(255, 255, 255, 0.18); }
 
+/* ---------- BP pager theme ---------- */
+.dsh-answer-pager {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 336px;
+  max-width: calc(100vw - 36px);
+  padding: 20px 22px 22px;
+  border-radius: 34px;
+  color: #d7e3d4;
+  background: linear-gradient(160deg, #2a2f36, #101318 55%, #1b2028);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  animation: dsh-answer-vibrate 0.55s ease-in-out infinite;
+}
+
+.dsh-answer-pager.dsh-answer-pager-connected { animation: none; }
+
+@keyframes dsh-answer-vibrate {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  20% { transform: translate(-2px, 1px) rotate(-0.5deg); }
+  40% { transform: translate(2px, -1px) rotate(0.5deg); }
+  60% { transform: translate(-1px, -1px) rotate(-0.3deg); }
+  80% { transform: translate(1px, 1px) rotate(0.3deg); }
+}
+
+.dsh-answer-pager-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: rgba(215, 227, 212, 0.55);
+  text-transform: uppercase;
+}
+
+.dsh-answer-pager-signal { display: flex; align-items: flex-end; gap: 2px; height: 10px; }
+.dsh-answer-pager-signal i { display: block; width: 3px; border-radius: 1px; background: rgba(215, 227, 212, 0.55); }
+.dsh-answer-pager-signal i:nth-child(1) { height: 4px; }
+.dsh-answer-pager-signal i:nth-child(2) { height: 6px; }
+.dsh-answer-pager-signal i:nth-child(3) { height: 8px; }
+.dsh-answer-pager-signal i:nth-child(4) { height: 10px; }
+
+.dsh-answer-pager-screen {
+  position: relative;
+  min-height: 186px;
+  overflow: hidden;
+  padding: 16px 18px 14px;
+  border-radius: 14px;
+  color: #12361f;
+  background: linear-gradient(160deg, #c3e8b0, #9ed389);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  font-family: 'Courier New', ui-monospace, 'PingFang SC', 'Hiragino Sans GB', monospace;
+}
+
+.dsh-answer-pager-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(18, 54, 31, 0.06) 0 1px, transparent 1px 3px);
+}
+
+.dsh-answer-pager-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  opacity: 0.75;
+}
+
+.dsh-answer-pager-big {
+  margin-top: 13px;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.dsh-answer-pager-body {
+  margin-top: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.dsh-answer-pager-actions { display: flex; gap: 8px; }
+
+.dsh-answer-pager-btn {
+  flex: 1;
+  padding: 11px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.dsh-answer-pager-btn:hover { background: rgba(255, 255, 255, 0.12); }
+.dsh-answer-pager-btn:active { transform: scale(0.96); }
+
+.dsh-answer-pager-btn.dsh-answer-pager-call {
+  border-color: transparent;
+  background: linear-gradient(160deg, #42e07a, #24c24f);
+  color: #04210f;
+  box-shadow: 0 8px 18px rgba(36, 194, 79, 0.3);
+}
+
+.dsh-answer-pager-btn.dsh-answer-pager-call:hover { background: linear-gradient(160deg, #5bea8f, #2fd35c); }
+
+.dsh-answer-pager-share {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(215, 227, 212, 0.55);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: center;
+}
+
+.dsh-answer-pager-share:hover { color: rgba(215, 227, 212, 0.85); }
+
 /* ---------- toast ---------- */
 .dsh-answer-toast {
   position: fixed;
@@ -425,11 +563,66 @@ window.__ModuleLoader__.load({
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  margin-top: 16px;
+  margin-top: 10px;
   padding: 14px 16px;
   border: 1px solid rgba(127, 140, 160, 0.28);
   border-radius: 12px;
 }
+
+.dsh-answer-settings-card:first-of-type { margin-top: 0; }
+.dsh-answer-settings-card.dsh-answer-column { flex-direction: column; align-items: stretch; gap: 4px; }
+.dsh-answer-settings-card.dsh-answer-disabled { opacity: 0.45; pointer-events: none; }
+.dsh-answer-settings-section-title {
+  margin: 22px 0 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+.dsh-answer-settings-section-title:first-of-type { margin-top: 18px; }
+.dsh-answer-settings-radios { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.dsh-answer-settings-radio { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 20px; cursor: pointer; }
+.dsh-answer-settings-radio input { margin: 0; accent-color: #2563eb; }
+.dsh-answer-settings-select,
+.dsh-answer-settings-input {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 7px 10px;
+  border: 1px solid rgba(127, 140, 160, 0.35);
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+}
+.dsh-answer-settings-select:focus,
+.dsh-answer-settings-input:focus { outline: 2px solid #2563eb; outline-offset: 1px; }
+.dsh-answer-settings-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.dsh-answer-settings-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 10px;
+  border-radius: 99px;
+  background: rgba(37, 99, 235, 0.10);
+  font-size: 12.5px;
+  line-height: 18px;
+}
+.dsh-answer-settings-chip button {
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  line-height: 1;
+  opacity: 0.6;
+  cursor: pointer;
+}
+.dsh-answer-settings-chip button:hover { opacity: 1; }
+.dsh-answer-settings-add { display: flex; gap: 6px; margin-top: 8px; }
+.dsh-answer-settings-add .dsh-answer-settings-input { flex: 1; min-width: 0; }
+.dsh-answer-settings-preview { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+.dsh-answer-settings-preview-note { font-size: 12px; opacity: 0.55; }
+.dsh-answer-settings-footer { margin-top: 12px; font-size: 12px; opacity: 0.5; }
 
 .dsh-answer-settings-copy { min-width: 0; }
 .dsh-answer-settings-label { font-size: 13.5px; font-weight: 600; line-height: 20px; }
@@ -716,8 +909,18 @@ window.__ModuleLoader__.load({
         'call.declined': '已挂断 · 它说「已老实」🥺',
         'call.laterToast': '已设置稍后回拨 · 1 分钟后再打来',
         'call.answered': '接听成功 · 已打开「{title}」',
+        'pager.label': 'BP 机 · 寻呼',
+        'pager.ringing': '嘀嘀嘀…',
+        'pager.connected': '已回电',
+        'pager.caller': '【{caller}】呼叫你',
+        'pager.body': '回答写好了，收到请回电!',
+        'pager.meta': 'DSH · {time}',
+        'pager.call': '回电',
+        'pager.later': '稍后',
+        'pager.share': '帮我装一下',
         'share.title': '✨ 帮我装一下',
         'share.sub': '选一条文案，配一张战报，直接发。全程本地生成，不联网。',
+        'preview.title': '测试会话',
         'share.tab.friend': '朋友圈',
         'share.tab.xhs': '小红书',
         'share.tab.group': '群聊',
@@ -728,8 +931,10 @@ window.__ModuleLoader__.load({
         'share.saved': '战报已保存到本地',
         'share.saveFailed': '保存失败，请重试',
         'share.hint': '全部数据仅存在本页面，不联网、不上传。',
-        'poster.label': '来电记录',
-        'poster.sub': 'DeepSeek · 视频通话',
+        'poster.label.call': '来电记录',
+        'poster.sub.call': '{caller} · 视频通话',
+        'poster.label.pager': '寻呼记录',
+        'poster.sub.pager': '{caller} · BP 机寻呼',
         'poster.duration': '本单耗时',
         'poster.time': '完成时间',
         'poster.status': 'AI 状态',
@@ -738,13 +943,13 @@ window.__ModuleLoader__.load({
         'duration.ms': '{m} 分 {s} 秒',
         'duration.s': '{s} 秒',
         'cap.friend.0': 'AI 替我干了 {duration}，我负责喘气。',
-        'cap.friend.1': '这单是 DeepSeek 自己干完的，我只是点了一下接听。',
+        'cap.friend.1': '这单是 {caller} 自己干完的，我只是点了一下接听。',
         'cap.friend.2': '别人加班，我加了个插件。',
         'cap.xhs.0': '家人们谁懂啊，我的电脑自己把活干完了 😭',
-        'cap.xhs.1': 'DeepSeek 打电话来叫我看答案，比我对象还急',
+        'cap.xhs.1': '{caller} 打电话来叫我看答案，比我对象还急',
         'cap.xhs.2': '救命，这个插件让我觉得 AI 比我更急着下班',
         'cap.group.0': '不好意思刚看到，AI 早就答完了。',
-        'cap.group.1': '谁懂，刚才电脑给我打了个电话，说答案写好了。',
+        'cap.group.1': '谁懂，刚才 {caller} 给我打了个电话，说答案写好了。',
         'cap.group.2': '今天的活是 AI 干的，我是负责签收的。',
       },
       en: {
@@ -760,8 +965,18 @@ window.__ModuleLoader__.load({
         'call.declined': 'Declined · it says “I’ll behave” 🥺',
         'call.laterToast': 'We’ll call back in 1 minute',
         'call.answered': 'Connected · opened “{title}”',
+        'pager.label': 'BP pager',
+        'pager.ringing': 'Beep beep beep…',
+        'pager.connected': 'Called back',
+        'pager.caller': '【{caller}】 is paging you',
+        'pager.body': 'The answer is ready. Please call back!',
+        'pager.meta': 'DSH · {time}',
+        'pager.call': 'Call back',
+        'pager.later': 'Later',
+        'pager.share': 'Help me flex',
         'share.title': '✨ Help me flex',
         'share.sub': 'Pick a caption, grab a poster, post it. Generated locally, no network.',
+        'preview.title': 'Test session',
         'share.tab.friend': 'Moments',
         'share.tab.xhs': 'Rednote',
         'share.tab.group': 'Group chat',
@@ -772,8 +987,10 @@ window.__ModuleLoader__.load({
         'share.saved': 'Poster saved locally',
         'share.saveFailed': 'Save failed, please retry',
         'share.hint': 'Everything is generated locally. No network, no upload.',
-        'poster.label': 'Call log',
-        'poster.sub': 'DeepSeek · Video call',
+        'poster.label.call': 'Call log',
+        'poster.sub.call': '{caller} · Video call',
+        'poster.label.pager': 'Pager log',
+        'poster.sub.pager': '{caller} · BP pager',
         'poster.duration': 'Duration',
         'poster.time': 'Finished',
         'poster.status': 'AI status',
@@ -782,13 +999,13 @@ window.__ModuleLoader__.load({
         'duration.ms': '{m}m {s}s',
         'duration.s': '{s}s',
         'cap.friend.0': 'My AI worked for {duration}. I breathed.',
-        'cap.friend.1': 'DeepSeek finished it while I just picked up the phone.',
+        'cap.friend.1': '{caller} finished it while I just picked up the phone.',
         'cap.friend.2': 'Everyone else pulled overtime. I installed a plugin.',
         'cap.xhs.0': 'my computer finished the work by itself 😭',
-        'cap.xhs.1': 'DeepSeek called me to look at the answer — more eager than my partner',
+        'cap.xhs.1': '{caller} called me to look at the answer — more eager than my partner',
         'cap.xhs.2': 'this plugin makes AI seem more eager to clock out than I am',
         'cap.group.0': 'just saw this — AI finished it ages ago.',
-        'cap.group.1': 'my computer called me to say the answer was ready.',
+        'cap.group.1': '{caller} called me to say the answer was ready.',
         'cap.group.2': 'AI did the work today. I just signed for it.',
       },
     };
@@ -798,26 +1015,94 @@ window.__ModuleLoader__.load({
 
     const SETTINGS_DICTIONARIES = {
       zh: {
-        'nav': '回答完成提醒',
         'title': '回答完成提醒',
         'description': '后台会话结束时的提醒设置。更改立即生效，并保存在当前浏览器中。',
-        'mute.label': '静音模式',
-        'mute.hint': '打开后暂停所有提示音、横幅和视频来电；关闭后恢复提醒。',
-        'mute.on': '已静音',
-        'mute.off': '提醒开启',
+        'section.mute': '静音模式',
+        'mute.all.label': '全部静音',
+        'mute.all.hint': '打开后暂停所有提醒（含常规任务与自动化任务）',
+        'mute.regular.label': '常规任务提醒',
+        'mute.regular.hint': '你手动发起的会话，答完时提醒',
+        'mute.auto.label': '自动化任务提醒',
+        'mute.auto.hint': '定时任务与目标自动续跑',
+        'auto.off': '不提醒',
+        'auto.end': '仅在任务结束时提醒一次（推荐）',
+        'auto.normal': '每次完成都提醒',
+        'section.theme': '提醒主题',
+        'theme.label': '提醒主题',
+        'theme.call': 'DeepSeek 视频来电（默认）',
+        'theme.pager': 'BP 机 · 寻呼机',
+        'section.caller': '来电显示',
+        'caller.label': '呼叫者名称',
+        'caller.hint': '可添加多个名字；默认随机显示，也可以固定或轮流。',
+        'caller.placeholder': '输入名字，例如 老板',
+        'caller.add': '添加',
+        'caller.remove': '移除 {name}',
+        'caller.mode.label': '显示方式',
+        'caller.mode.random': '随机（默认）',
+        'caller.mode.round': '按顺序轮换',
+        'caller.mode.fixed': '固定显示第一个',
+        'preview.button': '试一下当前效果',
+        'preview.hint': '只预览提醒，不会打开真实会话。',
+        'preview.done': '预览结束',
         'saved': '设置已保存到当前浏览器',
       },
       en: {
-        'nav': 'Answer notifier',
         'title': 'Answer notifier',
         'description': 'Reminder settings for background Session completions. Changes apply immediately and are saved in this browser.',
-        'mute.label': 'Mute mode',
-        'mute.hint': 'When on, all chimes, banners and video calls are paused. Turn it off to resume reminders.',
-        'mute.on': 'Muted',
-        'mute.off': 'Reminders on',
+        'section.mute': 'Mute mode',
+        'mute.all.label': 'Mute everything',
+        'mute.all.hint': 'Pause all reminders, including regular and automation tasks',
+        'mute.regular.label': 'Regular task reminders',
+        'mute.regular.hint': 'Remind when a Session you started manually finishes',
+        'mute.auto.label': 'Automation task reminders',
+        'mute.auto.hint': 'Scheduled tasks and automatic goal continuations',
+        'auto.off': 'Never remind',
+        'auto.end': 'Only once when the task ends (recommended)',
+        'auto.normal': 'Remind on every completion',
+        'section.theme': 'Reminder theme',
+        'theme.label': 'Theme',
+        'theme.call': 'DeepSeek video call (default)',
+        'theme.pager': 'BP pager',
+        'section.caller': 'Caller ID',
+        'caller.label': 'Caller names',
+        'caller.hint': 'Add several names; shown at random by default, or fixed / in order.',
+        'caller.placeholder': 'A name, e.g. Boss',
+        'caller.add': 'Add',
+        'caller.remove': 'Remove {name}',
+        'caller.mode.label': 'Show as',
+        'caller.mode.random': 'Random (default)',
+        'caller.mode.round': 'In order',
+        'caller.mode.fixed': 'Always the first',
+        'preview.button': 'Preview',
+        'preview.hint': 'Just a preview — no real Session is opened.',
+        'preview.done': 'Preview closed',
         'saved': 'Saved in this browser',
       },
     };
+
+    const DEFAULT_CALLERS = ['DeepSeek', '老板', '导师', '10086'];
+    const AUTOMATION_MODES = ['off', 'end', 'normal'];
+    const THEMES = ['call', 'pager'];
+    const CALLER_MODES = ['random', 'round', 'fixed'];
+
+    function normalizePrefs(parsed) {
+      const p = parsed !== null && typeof parsed === 'object' ? parsed : {};
+      const names = Array.isArray(p.callerNames)
+        ? p.callerNames
+          .filter(name => typeof name === 'string' && name.trim() !== '')
+          .map(name => name.trim().slice(0, 24))
+          .filter((name, index, list) => list.indexOf(name) === index)
+          .slice(0, 12)
+        : DEFAULT_CALLERS.slice();
+      return {
+        muted: p.muted === true,
+        regularEnabled: p.regularEnabled !== false,
+        automationMode: AUTOMATION_MODES.includes(p.automationMode) ? p.automationMode : 'end',
+        theme: THEMES.includes(p.theme) ? p.theme : 'call',
+        callerNames: names.length > 0 ? names : ['DeepSeek'],
+        callerMode: CALLER_MODES.includes(p.callerMode) ? p.callerMode : 'random',
+      };
+    }
 
     function createValueStore(initial) {
       let value = initial;
@@ -838,19 +1123,18 @@ window.__ModuleLoader__.load({
 
     /**
      * Browser-local preferences. The plugin keeps working with zero network
-     * and zero Host storage; a mute is shared across tabs of this browser
+     * and zero Host storage; settings are shared across tabs of this browser
      * through the `storage` event.
      */
     function createPrefsStore() {
       const read = () => {
         try {
-          if (typeof localStorage === 'undefined') return { muted: false };
+          if (typeof localStorage === 'undefined') return normalizePrefs(null);
           const raw = localStorage.getItem(PREFS_KEY);
-          if (raw === null) return { muted: false };
-          const parsed = JSON.parse(raw);
-          return { muted: parsed?.muted === true };
+          if (raw === null) return normalizePrefs(null);
+          return normalizePrefs(JSON.parse(raw));
         } catch {
-          return { muted: false };
+          return normalizePrefs(null);
         }
       };
       let value = read();
@@ -858,26 +1142,31 @@ window.__ModuleLoader__.load({
       const publish = () => {
         for (const listener of [...listeners]) listener();
       };
+      const persist = () => {
+        try {
+          if (typeof localStorage !== 'undefined') {
+            localStorage.setItem(PREFS_KEY, JSON.stringify(value));
+          }
+        } catch {
+          /* a full or blocked localStorage must not break reminders */
+        }
+      };
       return {
         getSnapshot: () => value,
         subscribe: (listener) => {
           listeners.add(listener);
           return () => { listeners.delete(listener); };
         },
-        setMuted: (muted) => {
-          value = { ...value, muted: muted === true };
-          try {
-            if (typeof localStorage !== 'undefined') {
-              localStorage.setItem(PREFS_KEY, JSON.stringify(value));
-            }
-          } catch {
-            /* a full or blocked localStorage must not break reminders */
-          }
+        update: (patch) => {
+          const next = normalizePrefs({ ...value, ...patch });
+          if (JSON.stringify(next) === JSON.stringify(value)) return;
+          value = next;
+          persist();
           publish();
         },
         refresh: () => {
           const next = read();
-          if (next.muted === value.muted) return;
+          if (JSON.stringify(next) === JSON.stringify(value)) return;
           value = next;
           publish();
         },
@@ -935,6 +1224,7 @@ window.__ModuleLoader__.load({
     function createSounds() {
       let audio = null;
       let ringTimer = null;
+      let ringKind = 'call';
       const AudioCtor = typeof window === 'undefined'
         ? undefined
         : window.AudioContext || window.webkitAudioContext;
@@ -1015,10 +1305,19 @@ window.__ModuleLoader__.load({
         try {
           resume(context);
           const start = context.currentTime + 0.03;
-          tone(988, start, 0.22, 0.11, 'sine');
-          tone(784, start + 0.22, 0.3, 0.11, 'sine');
-          tone(988, start + 0.62, 0.22, 0.09, 'sine');
-          tone(784, start + 0.84, 0.34, 0.09, 'sine');
+          if (ringKind === 'pager') {
+            tone(2093, start, 0.09, 0.07, 'square');
+            tone(2093, start + 0.14, 0.09, 0.07, 'square');
+            tone(2093, start + 0.28, 0.09, 0.07, 'square');
+            tone(2093, start + 0.62, 0.09, 0.07, 'square');
+            tone(2093, start + 0.76, 0.09, 0.07, 'square');
+            tone(2093, start + 0.9, 0.09, 0.07, 'square');
+          } else {
+            tone(988, start, 0.22, 0.11, 'sine');
+            tone(784, start + 0.22, 0.3, 0.11, 'sine');
+            tone(988, start + 0.62, 0.22, 0.09, 'sine');
+            tone(784, start + 0.84, 0.34, 0.09, 'sine');
+          }
         } catch {
           /* ignore audio errors */
         }
@@ -1031,8 +1330,9 @@ window.__ModuleLoader__.load({
         }
       };
 
-      const startRing = () => {
+      const startRing = (kind) => {
         stopRing();
+        ringKind = kind === 'pager' ? 'pager' : 'call';
         const context = ensure();
         if (context === null) return;
         ringBurst();
@@ -1105,13 +1405,14 @@ window.__ModuleLoader__.load({
       return lines;
     }
 
-    /** Renders a 1080 x 1440 "call log" share poster onto the given canvas. */
-    function drawPoster(canvas, { caption, durationText, timeText, completedAt, tf }) {
+    /** Renders a 1080 x 1440 share poster onto the given canvas. */
+    function drawPoster(canvas, { caption, durationText, timeText, completedAt, caller, theme, tf }) {
       const ctx = canvas.getContext('2d');
       if (ctx === null) return;
       const W = canvas.width;
       const H = canvas.height;
       const FONT = "'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif";
+      const pagerTheme = theme === 'pager';
 
       const bg = ctx.createLinearGradient(0, 0, W, H);
       bg.addColorStop(0, '#081226');
@@ -1129,12 +1430,12 @@ window.__ModuleLoader__.load({
         ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.fill();
       };
-      glow(900, 140, 520, 'rgba(90, 169, 251, 0.30)');
-      glow(120, 1340, 560, 'rgba(124, 196, 255, 0.16)');
+      glow(900, 140, 520, pagerTheme ? 'rgba(74, 222, 128, 0.26)' : 'rgba(90, 169, 251, 0.30)');
+      glow(120, 1340, 560, pagerTheme ? 'rgba(134, 239, 172, 0.12)' : 'rgba(124, 196, 255, 0.16)');
 
       ctx.textBaseline = 'middle';
       ctx.font = '600 30px ' + FONT;
-      const pillText = tf('poster.label');
+      const pillText = tf(pagerTheme ? 'poster.label.pager' : 'poster.label.call');
       const pillWidth = ctx.measureText(pillText).width + 48;
       ctx.fillStyle = 'rgba(255, 255, 255, 0.10)';
       roundRect(ctx, 76, 66, pillWidth, 56, 28);
@@ -1153,13 +1454,13 @@ window.__ModuleLoader__.load({
       [250, 205, 165].forEach((r, i) => {
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(125, 196, 255, ' + (0.24 - i * 0.07) + ')';
+        ctx.strokeStyle = (pagerTheme ? 'rgba(134, 239, 172, ' : 'rgba(125, 196, 255, ') + (0.24 - i * 0.07) + ')';
         ctx.lineWidth = 2;
         ctx.stroke();
       });
       const avatarGrad = ctx.createLinearGradient(cx - 100, cy - 100, cx + 100, cy + 100);
-      avatarGrad.addColorStop(0, '#6ab6ff');
-      avatarGrad.addColorStop(0.7, '#2563eb');
+      avatarGrad.addColorStop(0, pagerTheme ? '#86efac' : '#6ab6ff');
+      avatarGrad.addColorStop(0.7, pagerTheme ? '#16a34a' : '#2563eb');
       ctx.fillStyle = avatarGrad;
       ctx.beginPath();
       ctx.arc(cx, cy, 112, 0, Math.PI * 2);
@@ -1181,7 +1482,7 @@ window.__ModuleLoader__.load({
       ctx.textAlign = 'center';
       ctx.font = '500 32px ' + FONT;
       ctx.fillStyle = 'rgba(255, 255, 255, 0.60)';
-      ctx.fillText(tf('poster.sub'), cx, 620);
+      ctx.fillText(tf(pagerTheme ? 'poster.sub.pager' : 'poster.sub.call', { caller }), cx, 620);
 
       ctx.textAlign = 'left';
       ctx.font = '800 72px ' + FONT;
@@ -1277,7 +1578,7 @@ window.__ModuleLoader__.load({
               h('i'), h('i'), h('i'), h('i'))),
           h('div', { className: 'dsh-answer-call-top' },
             h('div', { className: 'dsh-answer-call-label' }, tf('call.label')),
-            h('div', { className: 'dsh-answer-caller-name' }, 'DeepSeek'),
+            h('div', { className: 'dsh-answer-caller-name' }, call.caller || 'DeepSeek'),
             h('div', { className: 'dsh-answer-caller-sub' }, tf('call.sub'))),
           h('div', { className: 'dsh-answer-avatar-wrap' },
             h('span', { className: 'dsh-answer-ring r1' }),
@@ -1310,13 +1611,55 @@ window.__ModuleLoader__.load({
           h('button', { className: 'dsh-answer-call-share', type: 'button', onClick: onShare }, tf('call.share'))));
     }
 
+    function PagerView({ call, tf, sounds, onAccept, onDecline, onLater, onShare }) {
+      const [connected, setConnected] = useState(false);
+      const caller = call.caller || 'DeepSeek';
+      const timeText = formatTime(call.completedAt);
+      const title = typeof call.title === 'string' && call.title !== '' ? call.title : undefined;
+
+      const accept = () => {
+        if (connected) return;
+        setConnected(true);
+        sounds.stopRing();
+        window.setTimeout(() => { onAccept(call); }, 1500);
+      };
+
+      return h('div', { className: 'dsh-answer-call-overlay' },
+        h('div', {
+          className: 'dsh-answer-pager' + (connected ? ' dsh-answer-pager-connected' : ''),
+          role: 'dialog',
+          'aria-label': tf('pager.label'),
+        },
+        h('div', { className: 'dsh-answer-pager-top' },
+          h('span', { className: 'dsh-answer-pager-brand' }, tf('pager.label')),
+          h('span', { className: 'dsh-answer-pager-signal', 'aria-hidden': true },
+            h('i'), h('i'), h('i'), h('i'))),
+        h('div', { className: 'dsh-answer-pager-screen' },
+          h('div', { className: 'dsh-answer-pager-meta' },
+            h('span', null, '● ' + tf('pager.ringing')),
+            h('span', null, timeText)),
+          h('div', { className: 'dsh-answer-pager-big' }, tf('pager.caller', { caller })),
+          h('div', { className: 'dsh-answer-pager-body' },
+            title === undefined ? tf('pager.body') : '「' + title + '」' + tf('pager.body')),
+          h('div', { className: 'dsh-answer-pager-meta' },
+            h('span', null, tf('pager.meta', { time: timeText })))),
+        h('div', { className: 'dsh-answer-pager-actions' },
+          h('button', { type: 'button', className: 'dsh-answer-pager-btn dsh-answer-pager-call', onClick: accept },
+            connected ? tf('pager.connected') : tf('pager.call')),
+          h('button', { type: 'button', className: 'dsh-answer-pager-btn', onClick: onDecline }, tf('call.decline')),
+          h('button', { type: 'button', className: 'dsh-answer-pager-btn', onClick: () => onLater(call) }, tf('pager.later'))),
+        h('button', { type: 'button', className: 'dsh-answer-pager-share', onClick: onShare }, tf('pager.share'))));
+    }
+
     function ShareModal({ data, tf, onClose, showToast }) {
       const [tab, setTab] = useState('friend');
       const [index, setIndex] = useState(0);
       const canvasRef = useRef(null);
       const durationText = formatDuration(data.durationMs, tf);
       const timeText = formatTime(data.completedAt);
-      const caption = tf('cap.' + tab + '.' + (index % CAPTION_COUNT), { duration: durationText, time: timeText });
+      const caller = data.caller || 'DeepSeek';
+      const theme = data.theme === 'pager' ? 'pager' : 'call';
+      const caption = tf('cap.' + tab + '.' + (index % CAPTION_COUNT), { duration: durationText, time: timeText, caller });
 
       useEffect(() => {
         const canvas = canvasRef.current;
@@ -1326,9 +1669,11 @@ window.__ModuleLoader__.load({
           durationText,
           timeText,
           completedAt: data.completedAt,
+          caller,
+          theme,
           tf,
         });
-      }, [caption, durationText, timeText, data.completedAt, tf]);
+      }, [caption, durationText, timeText, data.completedAt, caller, theme, tf]);
 
       useEffect(() => {
         const onKey = (event) => { if (event.key === 'Escape') onClose(); };
@@ -1404,45 +1749,152 @@ window.__ModuleLoader__.load({
             h('div', { className: 'dsh-answer-share-hint' }, tf('share.hint'))))));
     }
 
-    function SettingsIcon({ size }) {
-      const pixels = typeof size === 'number' ? size : 20;
-      return h('svg', {
-        viewBox: '0 0 24 24',
-        width: pixels,
-        height: pixels,
-        fill: 'none',
-        stroke: 'currentColor',
-        strokeWidth: 1.8,
-        strokeLinecap: 'round',
-        strokeLinejoin: 'round',
-        'aria-hidden': true,
-        focusable: false,
-      },
-      h('path', { d: 'M6 9a6 6 0 0 1 12 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6Z' }),
-      h('path', { d: 'M10 19a2 2 0 0 0 4 0' }));
+    function SettingsSwitch({ checked, label, onChange }) {
+      return h('button', {
+        type: 'button',
+        role: 'switch',
+        className: 'dsh-answer-settings-switch' + (checked ? ' dsh-answer-on' : ''),
+        'aria-checked': checked,
+        'aria-label': label,
+        onClick: () => { onChange(!checked); },
+      });
     }
 
-    function SettingsSection({ usePrefs, setMuted, t }) {
+    function BundleSettings({ subject, usePrefs, updatePrefs, preview, t }) {
       const prefs = usePrefs(snapshot => snapshot);
+      const [draft, setDraft] = useState('');
+
+      if (subject === undefined || subject.kind !== 'bundle' || subject.pkg?.name !== 'dsh-answer-notifier') {
+        return null;
+      }
+
       const muted = prefs?.muted === true;
+      const regularEnabled = prefs?.regularEnabled !== false;
+      const automationMode = prefs?.automationMode || 'end';
+      const theme = prefs?.theme === 'pager' ? 'pager' : 'call';
+      const callerNames = Array.isArray(prefs?.callerNames) && prefs.callerNames.length > 0
+        ? prefs.callerNames
+        : ['DeepSeek'];
+      const callerMode = prefs?.callerMode || 'random';
+
+      const addCaller = () => {
+        const name = draft.trim().slice(0, 24);
+        if (name === '') return;
+        if (!callerNames.includes(name) && callerNames.length < 12) {
+          updatePrefs({ callerNames: [...callerNames, name] });
+        }
+        setDraft('');
+      };
+      const removeCaller = (name) => {
+        if (callerNames.length <= 1) return;
+        updatePrefs({ callerNames: callerNames.filter(item => item !== name) });
+      };
+
       return h('div', { className: 'dsh-answer-settings' },
         h('style', null, STYLES),
         h('h3', { className: 'dsh-answer-settings-title' }, t('title')),
         h('p', { className: 'dsh-answer-settings-desc' }, t('description')),
+
+        h('div', { className: 'dsh-answer-settings-section-title' }, t('section.mute')),
         h('div', { className: 'dsh-answer-settings-card' },
           h('div', { className: 'dsh-answer-settings-copy' },
-            h('div', { className: 'dsh-answer-settings-label' }, t('mute.label')),
-            h('div', { className: 'dsh-answer-settings-hint' }, t('mute.hint'))),
+            h('div', { className: 'dsh-answer-settings-label' }, t('mute.all.label')),
+            h('div', { className: 'dsh-answer-settings-hint' }, t('mute.all.hint'))),
           h('div', { className: 'dsh-answer-settings-control' },
-            h('span', { className: 'dsh-answer-settings-state' }, muted ? t('mute.on') : t('mute.off')),
-            h('button', {
-              type: 'button',
-              role: 'switch',
-              className: 'dsh-answer-settings-switch' + (muted ? ' dsh-answer-on' : ''),
-              'aria-checked': muted,
-              'aria-label': t('mute.label'),
-              onClick: () => { setMuted(!muted); },
+            h(SettingsSwitch, {
+              checked: muted,
+              label: t('mute.all.label'),
+              onChange: (value) => updatePrefs({ muted: value }),
             }))),
+        h('div', { className: 'dsh-answer-settings-card' + (muted ? ' dsh-answer-disabled' : '') },
+          h('div', { className: 'dsh-answer-settings-copy' },
+            h('div', { className: 'dsh-answer-settings-label' }, t('mute.regular.label')),
+            h('div', { className: 'dsh-answer-settings-hint' }, t('mute.regular.hint'))),
+          h('div', { className: 'dsh-answer-settings-control' },
+            h(SettingsSwitch, {
+              checked: regularEnabled,
+              label: t('mute.regular.label'),
+              onChange: (value) => updatePrefs({ regularEnabled: value }),
+            }))),
+        h('div', { className: 'dsh-answer-settings-card dsh-answer-column' + (muted ? ' dsh-answer-disabled' : '') },
+          h('div', { className: 'dsh-answer-settings-copy' },
+            h('div', { className: 'dsh-answer-settings-label' }, t('mute.auto.label')),
+            h('div', { className: 'dsh-answer-settings-hint' }, t('mute.auto.hint'))),
+          h('div', { className: 'dsh-answer-settings-radios' },
+            ['off', 'end', 'normal'].map(value => h('label', { key: value, className: 'dsh-answer-settings-radio' },
+              h('input', {
+                type: 'radio',
+                name: 'answerNotifierAutoMode',
+                checked: automationMode === value,
+                onChange: () => updatePrefs({ automationMode: value }),
+              }),
+              h('span', null, t('auto.' + value)))))),
+
+        h('div', { className: 'dsh-answer-settings-section-title' }, t('section.theme')),
+        h('div', { className: 'dsh-answer-settings-card' },
+          h('div', { className: 'dsh-answer-settings-copy' },
+            h('div', { className: 'dsh-answer-settings-label' }, t('theme.label'))),
+          h('select', {
+            className: 'dsh-answer-settings-select',
+            value: theme,
+            'aria-label': t('theme.label'),
+            onChange: (event) => updatePrefs({ theme: event.target.value }),
+          },
+          h('option', { value: 'call' }, t('theme.call')),
+          h('option', { value: 'pager' }, t('theme.pager')))),
+
+        h('div', { className: 'dsh-answer-settings-section-title' }, t('section.caller')),
+        h('div', { className: 'dsh-answer-settings-card dsh-answer-column' },
+          h('div', { className: 'dsh-answer-settings-copy' },
+            h('div', { className: 'dsh-answer-settings-label' }, t('caller.label')),
+            h('div', { className: 'dsh-answer-settings-hint' }, t('caller.hint'))),
+          h('div', { className: 'dsh-answer-settings-chips' },
+            callerNames.map(name => h('span', { key: name, className: 'dsh-answer-settings-chip' },
+              name,
+              callerNames.length > 1
+                ? h('button', {
+                  type: 'button',
+                  'aria-label': t('caller.remove', { name }),
+                  onClick: () => removeCaller(name),
+                }, '×')
+                : null))),
+          h('div', { className: 'dsh-answer-settings-add' },
+            h('input', {
+              className: 'dsh-answer-settings-input',
+              type: 'text',
+              value: draft,
+              placeholder: t('caller.placeholder'),
+              maxLength: 24,
+              onChange: (event) => setDraft(event.target.value),
+              onKeyDown: (event) => {
+                if (event.key === 'Enter') {
+                  event.preventDefault();
+                  addCaller();
+                }
+              },
+            }),
+            h('button', {
+              className: 'dsh-answer-btn',
+              type: 'button',
+              disabled: draft.trim() === '',
+              onClick: addCaller,
+            }, t('caller.add')))),
+        h('div', { className: 'dsh-answer-settings-card' },
+          h('div', { className: 'dsh-answer-settings-copy' },
+            h('div', { className: 'dsh-answer-settings-label' }, t('caller.mode.label'))),
+          h('select', {
+            className: 'dsh-answer-settings-select',
+            value: callerMode,
+            'aria-label': t('caller.mode.label'),
+            onChange: (event) => updatePrefs({ callerMode: event.target.value }),
+          },
+          h('option', { value: 'random' }, t('caller.mode.random')),
+          h('option', { value: 'round' }, t('caller.mode.round')),
+          h('option', { value: 'fixed' }, t('caller.mode.fixed')))),
+
+        h('div', { className: 'dsh-answer-settings-preview' },
+          h('button', { className: 'dsh-answer-btn dsh-answer-btn-primary', type: 'button', onClick: preview }, t('preview.button')),
+          h('span', { className: 'dsh-answer-settings-preview-note' }, t('preview.hint'))),
         h('div', { className: 'dsh-answer-settings-footer' }, t('saved')));
     }
 
@@ -1474,7 +1926,7 @@ window.__ModuleLoader__.load({
 
       useEffect(() => {
         if (call === null) return undefined;
-        sounds.startRing();
+        sounds.startRing(call.theme === 'pager' ? 'pager' : 'call');
         return () => { sounds.stopRing(); };
       }, [call, sounds]);
 
@@ -1520,7 +1972,7 @@ window.__ModuleLoader__.load({
               'aria-label': t('action.dismiss'),
               onClick: () => { close(notice); },
             }, '×')))),
-          call !== null ? h(CallView, {
+          call !== null ? h(call.theme === 'pager' ? PagerView : CallView, {
             call,
             tf,
             sounds,
@@ -1539,7 +1991,7 @@ window.__ModuleLoader__.load({
     }
 
     return {
-      inject: ['slots', 'locale', 'sessions', 'uiSession', 'uiSession:sessionStatus', 'uiWorkspace'],
+      inject: ['slots', 'locale', 'sessions', 'uiSession', 'uiSession:sessionStatus', 'uiWorkspace', 'remote', 'remote:schedule'],
       apply(ctx) {
         const notices = createNoticeStore();
         const calls = createValueStore(null);
@@ -1556,7 +2008,21 @@ window.__ModuleLoader__.load({
         const clearToast = () => { toast.set(null); };
 
         const tf = ctx.locale.bind(NS_FUN);
-        const ts = ctx.locale.bind(NS_SETTINGS);
+        let callerRound = 0;
+
+        const chooseCaller = () => {
+          const p = prefs.getSnapshot();
+          const names = Array.isArray(p.callerNames) && p.callerNames.length > 0 ? p.callerNames : ['DeepSeek'];
+          if (p.callerMode === 'fixed') return names[0];
+          if (p.callerMode === 'round') {
+            const name = names[callerRound % names.length];
+            callerRound += 1;
+            return name;
+          }
+          return names[Math.floor(Math.random() * names.length)];
+        };
+
+        const goalActiveOf = (summary) => summary?.projectionValues?.goal?.goal?.phase === 'active';
 
         const viewVisible = () => typeof document !== 'undefined'
           && document.visibilityState === 'visible'
@@ -1599,48 +2065,120 @@ window.__ModuleLoader__.load({
             durationMs: data.durationMs,
             completedAt: data.completedAt,
             title: data.title,
+            caller: data.caller,
+            theme: data.theme,
           });
         };
 
-        const setMuted = (muted) => {
-          prefs.setMuted(muted);
-          if (muted) {
+        const updatePrefs = (patch) => {
+          prefs.update(patch);
+          if (prefs.getSnapshot().muted) {
             sounds.stopRing();
             calls.set(null);
             for (const notice of notices.getSnapshot()) notices.remove(notice.id);
           }
         };
 
+        const previewReminder = () => {
+          sounds.stopRing();
+          calls.set(null);
+          calls.set({
+            preview: true,
+            title: tf('preview.title'),
+            durationMs: 2 * 60 * 60 * 1000 + 13 * 60 * 1000,
+            completedAt: Date.now(),
+            caller: chooseCaller(),
+            theme: prefs.getSnapshot().theme,
+          });
+        };
+
+        const scheduleDeliveries = new Map();
+        const syncScheduleTargets = () => {
+          try {
+            const schedule = ctx.remote && ctx.remote.schedule;
+            if (!schedule || typeof schedule.list !== 'function') return;
+            Promise.resolve(schedule.list({ limit: 500 })).then((result) => {
+              if (!result || result.ok !== true) return;
+              const items = result.value && Array.isArray(result.value.items) ? result.value.items : [];
+              const next = new Map();
+              for (const task of items) {
+                const delivery = task && task.lastDelivery;
+                if (!delivery || typeof delivery.targetSessionId !== 'string') continue;
+                const at = Date.parse(delivery.deliveredAt || delivery.scheduledAt || '');
+                next.set(delivery.targetSessionId, Number.isFinite(at) ? at : Date.now());
+              }
+              scheduleDeliveries.clear();
+              for (const entry of next) scheduleDeliveries.set(entry[0], entry[1]);
+            }).catch(() => {});
+          } catch {
+            /* Schedule detection is best-effort; reminder behaviour still works without it. */
+          }
+        };
+        syncScheduleTargets();
+        ctx.effect(() => {
+          const timer = setInterval(syncScheduleTargets, 30000);
+          return () => clearInterval(timer);
+        }, 'answer-notifier: refresh schedule targets');
+
         ctx.effect(() => {
           const status = ctx.uiSession.sessionStatus;
           let previous = status.getSnapshot();
           const startedAt = new Map();
+          const initialRows = ctx.sessions.list.getSnapshot().byId;
           for (const [sessionId, state] of previous) {
-            if (state.running === true) startedAt.set(sessionId, Date.now());
+            if (state.running === true) {
+              startedAt.set(sessionId, { at: Date.now(), goalActive: goalActiveOf(initialRows[sessionId]) });
+            }
           }
           let backgroundCount = 0;
 
           return status.subscribe(() => {
             const next = status.getSnapshot();
+            const rows = ctx.sessions.list.getSnapshot().byId;
             for (const [sessionId, state] of next) {
               const before = previous.get(sessionId);
 
               if (state.running === true) {
-                if (before === undefined || before.running !== true) startedAt.set(sessionId, Date.now());
+                if (before === undefined || before.running !== true || !startedAt.has(sessionId)) {
+                  startedAt.set(sessionId, { at: Date.now(), goalActive: goalActiveOf(rows[sessionId]) });
+                  syncScheduleTargets();
+                }
                 continue;
               }
               if (before === undefined || before.running !== true || state.running !== false) continue;
 
-              const began = startedAt.get(sessionId);
+              const run = startedAt.get(sessionId);
               startedAt.delete(sessionId);
               const completedAt = Date.now();
-              const durationMs = began === undefined ? 0 : Math.max(0, completedAt - began);
-              const summary = ctx.sessions.list.getSnapshot().byId[sessionId];
+              const beganAt = run === undefined ? completedAt : run.at;
+              const durationMs = run === undefined ? 0 : Math.max(0, completedAt - beganAt);
+              const summary = rows[sessionId];
               if (summary?.origin === 'subagent') continue;
               if (ctx.sessions.subagentAddress?.(sessionId) !== undefined) continue;
               // The conversation itself is already showing the finished answer.
               if (isActivelyViewing(sessionId)) continue;
-              if (prefs.getSnapshot().muted) continue;
+
+              const goalNow = summary?.projectionValues?.goal;
+              const goalAtStart = run !== undefined && run.goalActive === true;
+              const deliveredAt = scheduleDeliveries.get(sessionId);
+              const scheduleTriggered = deliveredAt !== undefined
+                && deliveredAt >= beganAt - 5 * 60 * 1000
+                && deliveredAt <= completedAt + 5000;
+              const isAutomation = goalAtStart || scheduleTriggered;
+
+              const p = prefs.getSnapshot();
+              let suppressed = false;
+              if (p.muted) {
+                suppressed = true;
+              } else if (!isAutomation) {
+                if (!p.regularEnabled) suppressed = true;
+              } else if (p.automationMode === 'off') {
+                suppressed = true;
+              } else if (p.automationMode === 'end' && goalAtStart && goalNow?.goal?.phase === 'active') {
+                // An active goal keeps auto-continuing; wait for the final round.
+                suppressed = true;
+              }
+              if (suppressed) continue;
 
               const title = summary?.displayTitle;
               const data = {
@@ -1648,12 +2186,13 @@ window.__ModuleLoader__.load({
                 title: title === undefined || title === sessionId ? undefined : title,
                 durationMs,
                 completedAt,
+                caller: chooseCaller(),
+                theme: p.theme,
               };
 
               backgroundCount += 1;
               const shouldCall = durationMs >= LONG_TASK_MS || backgroundCount % CALL_EVERY === 0;
               if (shouldCall && calls.getSnapshot() === null && share.getSnapshot() === null) {
-                // The call overlay plays its own ringtone and completion chime.
                 calls.set(data);
               } else {
                 sounds.play();
@@ -1711,19 +2250,28 @@ window.__ModuleLoader__.load({
           sounds.stopRing();
           sounds.playAccept();
           calls.set(null);
-          ctx.uiWorkspace.openSession(call.sessionId);
+          if (call && call.preview === true) {
+            showToast(tf('preview.done'));
+            return;
+          }
+          if (call && typeof call.sessionId === 'string') {
+            ctx.uiWorkspace.openSession(call.sessionId);
+          }
         };
 
         const declineCall = () => {
+          const current = calls.getSnapshot();
           sounds.stopRing();
           sounds.playDecline();
           calls.set(null);
+          if (current && current.preview === true) return;
           showToast(tf('call.declined'));
         };
 
         const laterCall = (call) => {
           sounds.stopRing();
           calls.set(null);
+          if (call && call.preview === true) return;
           scheduleRecall(call);
           showToast(tf('call.laterToast'));
         };
@@ -1757,22 +2305,16 @@ window.__ModuleLoader__.load({
           }),
         }, AnswerNotifier));
 
-        ctx.slots.inject('settings.section', () => ctx.slots.register({
-          name: 'settings.section',
-          id: 'answer-notifier',
-          order: 45,
-          label: () => ts('nav'),
+        ctx.slots.inject('plugins.bundle.settings', () => ctx.slots.register({
+          name: 'plugins.bundle.settings',
+          id: 'answer-notifier-settings',
           locale: NS_SETTINGS,
           inject: () => ({
             hooks: { prefs },
-            setMuted,
+            updatePrefs,
+            preview: previewReminder,
           }),
-        }, SettingsSection));
-
-        ctx.slots.inject('settings.section.icon', () => ctx.slots.register({
-          name: 'settings.section.icon',
-          id: 'answer-notifier',
-        }, SettingsIcon));
+        }, BundleSettings));
       },
     };
   },

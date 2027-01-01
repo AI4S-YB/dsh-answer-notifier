@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## 1.3.0 — 2027-01-01
+
+- **Settings moved** to the plugin's own page: **Plugins → dsh-answer-notifier → Settings**. The entry is removed from the global Settings navigation.
+- **Mute by task type**: Mute everything, Regular task reminders, and an Automation task reminder policy (never / only once when the task ends / every completion). Automation turns are detected from DSH schedule deliveries and active goal continuations; the “end” policy waits for an active goal to finish.
+- **Caller ID list**: default names `DeepSeek`, `老板`, `导师`, `10086`; shown at random by default, or in order / always the first. The chosen name appears in the call or pager screen and the share poster.
+- **Reminder theme selector**: DeepSeek video call (default) or a new retro **BP pager** overlay with a green LCD screen, vibration, synthesized pager beeps, and 回电 / 稍后 / 帮一下 actions.
+- Added a **Preview** button in settings to try the current theme and caller name immediately.
+- English and Chinese settings copy; all preferences remain browser-local.
+
 ## 1.2.0 — 2027-01-01
 
 - Added a first-class **设置 / Settings** section for the plugin: open **Settings → 回答完成提醒** (or **Plugins → dsh-answer-notifier → Settings**) to find it.

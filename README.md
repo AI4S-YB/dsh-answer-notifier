@@ -16,6 +16,8 @@ A DeepSeek Harness (DSH) plugin that plays a short chime and shows a reminder ba
 
 - Watches the built-in Session status table. When a Session goes from running to idle, the plugin plays a three-note chime and adds a banner for that Session.
 - **Playful video-call reminder**: a long background run (10 minutes or more) or every third background completion (when you are not viewing that Session) arrives as an incoming **DeepSeek video call** overlay instead of the plain banner. **Accept** opens the Session, **Decline** shows "已老实", and **Later** calls back after one minute. Ordinary completions stay lightweight.
+- **Theme and Caller ID**: choose between the DeepSeek video-call overlay and a retro **BP pager** screen, and set the caller name (or a list shown at random by default / in order / fixed). The caller name appears in the overlay and in the share poster.
+- **Mute by task type**: mute everything, mute regular tasks, or set automation tasks to stay silent, remind once when they end, or remind on every completion. Scheduled deliveries and goal auto-continuations count as automation.
 - **帮我装一下 / Help me flex**: every reminder has a **装一下 / Flex** action. It opens a locally generated 1080×1440 share poster plus copyable captions for Moments, Rednote and group chat — with **copy caption**, **another**, and **save image** buttons. It is rendered entirely in the browser.
 - A completion in the Session that is the visible, focused main view is left to the conversation itself; it does not add a banner or play the chime. A completion in any other Session adds a banner, even when the page is visible and focused.
 - Banners stay until **View**, the close button, or the Session becoming the visible main view.
@@ -70,17 +72,17 @@ Try the clickable concept demo locally by opening [`docs/demo-interactive.html`]
 
 ## Configuration
 
-The plugin registers its own settings page with DSH, so you can adjust it without editing files:
+Open **Plugins** → **Installed plugins** → **dsh-answer-notifier** → the **Settings** tab. The plugin does not add an entry to the global Settings navigation. The page contains:
 
-- **Settings** (the sidebar's Settings control) → **回答完成提醒 / Answer notifier**, or
-- **Plugins** → **dsh-answer-notifier** → its **Settings / 设置** page.
+- **Mute mode**
+  - **Mute everything** — pauses all reminders and dismisses anything visible; disables the two reminder rows while on.
+  - **Regular task reminders** — on by default for Sessions you start manually.
+  - **Automation task reminders** — scheduled tasks and goal auto-continuations: *Never remind* / *Only once when the task ends* (default) / *Remind on every completion*. The *end* option keeps an active goal quiet until its final round.
+- **Reminder theme** — DeepSeek video call (default) or BP pager.
+- **Caller ID** — a list of names shown at random by default, or in order / always the first. Defaults: `DeepSeek`, `老板`, `导师`, `10086`.
+- **Preview** — try the current theme and caller name right away.
 
-The page has a **静音模式 / Mute mode** switch:
-
-- **On**: all chimes, banners and video calls are paused; turning it on also dismisses any visible reminder or incoming call right away.
-- **Off**: reminders resume as usual.
-
-Changes apply immediately and are stored in this browser's `localStorage` (`dsh-answer-notifier:prefs`), synced across tabs of the same browser. The preference does not roam to other browsers or Hosts and never touches the network.
+Changes apply immediately and are stored in this browser's `localStorage` (`dsh-answer-notifier:prefs`), synced across tabs of the same browser. Preferences do not roam to other browsers or Hosts and never touch the network.
 
 ## Notes
 

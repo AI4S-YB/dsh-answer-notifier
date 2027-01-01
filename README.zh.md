@@ -70,6 +70,20 @@ dsh plugin --profile web add github:AI4S-YB/dsh-answer-notifier
 
 在浏览器中打开 [`docs/demo-interactive.html`](docs/demo-interactive.html) 即可体验可点击的互动 demo。
 
+## 配置
+
+插件已经向 DSH 注册了自己的设置页面，不需要改配置文件：
+
+- **设置**（侧边栏左下角的设置入口）→ **回答完成提醒**，或
+- **插件** → **dsh-answer-notifier** → 它的**设置**页面。
+
+页面里有一个**静音模式**开关：
+
+- **打开**：暂停所有提示音、横幅和视频来电，并立即关闭屏幕上正在显示的提醒或来电。
+- **关闭**：恢复正常提醒。
+
+修改立即生效，保存在当前浏览器的 `localStorage`（`dsh-answer-notifier:prefs`），并在同一浏览器的多个标签页之间同步。该设置不会漫游到其他浏览器或 Host，也不会联网。
+
 ## 说明
 
 - Host 上每个打开的浏览器标签页都会运行一份插件：多标签页时各自播放提示音和显示横幅，并各自判断 Session 是否正在查看。

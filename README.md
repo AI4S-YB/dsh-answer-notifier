@@ -68,6 +68,20 @@ There is no build step: the host half is a plain ESM module and the client half 
 
 Try the clickable concept demo locally by opening [`docs/demo-interactive.html`](docs/demo-interactive.html) in a browser.
 
+## Configuration
+
+The plugin registers its own settings page with DSH, so you can adjust it without editing files:
+
+- **Settings** (the sidebar's Settings control) → **回答完成提醒 / Answer notifier**, or
+- **Plugins** → **dsh-answer-notifier** → its **Settings / 设置** page.
+
+The page has a **静音模式 / Mute mode** switch:
+
+- **On**: all chimes, banners and video calls are paused; turning it on also dismisses any visible reminder or incoming call right away.
+- **Off**: reminders resume as usual.
+
+Changes apply immediately and are stored in this browser's `localStorage` (`dsh-answer-notifier:prefs`), synced across tabs of the same browser. The preference does not roam to other browsers or Hosts and never touches the network.
+
 ## Notes
 
 - Every open browser tab of the Host runs its own copy: when several tabs are open, each can play the chime and show a banner, and each decides independently whether the Session is in view.

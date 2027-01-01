@@ -1,6 +1,6 @@
 {
   "name": "dsh-answer-notifier",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "description": "Plays a chime and shows a page reminder when a run finishes in a DeepSeek Harness Session you are not viewing.",
   "license": "MIT",
@@ -53,6 +53,7 @@
         "@deepseek-ai/dsh-client-ui-layout",
         "@deepseek-ai/dsh-client-ui-session",
         "@deepseek-ai/dsh-client-ui-session-status",
+        "@deepseek-ai/dsh-client-ui-settings",
         "@deepseek-ai/dsh-client-ui-workspace"
       ]
     }

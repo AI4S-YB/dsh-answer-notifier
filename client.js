@@ -7,6 +7,8 @@ window.__ModuleLoader__.load({
 
     const NS = 'answerNotifier';
     const NS_FUN = 'answerNotifierFun';
+    const NS_SETTINGS = 'answerNotifierSettings';
+    const PREFS_KEY = 'dsh-answer-notifier:prefs';
     const MAX_NOTICES = 3;
     const LONG_TASK_MS = 10 * 60 * 1000;
     const CALL_EVERY = 3;
@@ -397,6 +399,86 @@ window.__ModuleLoader__.load({
   to { opacity: 1; transform: translate(-50%, 0); }
 }
 
+/* ---------- settings section ---------- */
+.dsh-answer-settings {
+  color: inherit;
+  font-family: inherit;
+  max-width: 640px;
+}
+
+.dsh-answer-settings-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.dsh-answer-settings-desc {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 20px;
+  opacity: 0.7;
+}
+
+.dsh-answer-settings-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid rgba(127, 140, 160, 0.28);
+  border-radius: 12px;
+}
+
+.dsh-answer-settings-copy { min-width: 0; }
+.dsh-answer-settings-label { font-size: 13.5px; font-weight: 600; line-height: 20px; }
+.dsh-answer-settings-hint { margin-top: 3px; font-size: 12.5px; line-height: 18px; opacity: 0.68; }
+
+.dsh-answer-settings-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.dsh-answer-settings-state {
+  font-size: 12.5px;
+  opacity: 0.72;
+  white-space: nowrap;
+}
+
+.dsh-answer-settings-switch {
+  position: relative;
+  width: 44px;
+  height: 26px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: rgba(127, 140, 160, 0.38);
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.dsh-answer-settings-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.18s ease;
+}
+
+.dsh-answer-settings-switch.dsh-answer-on { background: #2563eb; }
+.dsh-answer-settings-switch.dsh-answer-on::after { transform: translateX(18px); }
+.dsh-answer-settings-switch:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+.dsh-answer-settings-footer { margin-top: 12px; font-size: 12px; opacity: 0.55; }
+
 /* ---------- share modal ("帮我装一下") ---------- */
 .dsh-answer-share-overlay {
   position: fixed;
@@ -714,6 +796,29 @@ window.__ModuleLoader__.load({
     const SHARE_TABS = ['friend', 'xhs', 'group'];
     const CAPTION_COUNT = 3;
 
+    const SETTINGS_DICTIONARIES = {
+      zh: {
+        'nav': '回答完成提醒',
+        'title': '回答完成提醒',
+        'description': '后台会话结束时的提醒设置。更改立即生效，并保存在当前浏览器中。',
+        'mute.label': '静音模式',
+        'mute.hint': '打开后暂停所有提示音、横幅和视频来电；关闭后恢复提醒。',
+        'mute.on': '已静音',
+        'mute.off': '提醒开启',
+        'saved': '设置已保存到当前浏览器',
+      },
+      en: {
+        'nav': 'Answer notifier',
+        'title': 'Answer notifier',
+        'description': 'Reminder settings for background Session completions. Changes apply immediately and are saved in this browser.',
+        'mute.label': 'Mute mode',
+        'mute.hint': 'When on, all chimes, banners and video calls are paused. Turn it off to resume reminders.',
+        'mute.on': 'Muted',
+        'mute.off': 'Reminders on',
+        'saved': 'Saved in this browser',
+      },
+    };
+
     function createValueStore(initial) {
       let value = initial;
       const listeners = new Set();
@@ -726,6 +831,55 @@ window.__ModuleLoader__.load({
         set: (next) => {
           value = next;
           for (const listener of [...listeners]) listener();
+        },
+        dispose: () => { listeners.clear(); },
+      };
+    }
+
+    /**
+     * Browser-local preferences. The plugin keeps working with zero network
+     * and zero Host storage; a mute is shared across tabs of this browser
+     * through the `storage` event.
+     */
+    function createPrefsStore() {
+      const read = () => {
+        try {
+          if (typeof localStorage === 'undefined') return { muted: false };
+          const raw = localStorage.getItem(PREFS_KEY);
+          if (raw === null) return { muted: false };
+          const parsed = JSON.parse(raw);
+          return { muted: parsed?.muted === true };
+        } catch {
+          return { muted: false };
+        }
+      };
+      let value = read();
+      const listeners = new Set();
+      const publish = () => {
+        for (const listener of [...listeners]) listener();
+      };
+      return {
+        getSnapshot: () => value,
+        subscribe: (listener) => {
+          listeners.add(listener);
+          return () => { listeners.delete(listener); };
+        },
+        setMuted: (muted) => {
+          value = { ...value, muted: muted === true };
+          try {
+            if (typeof localStorage !== 'undefined') {
+              localStorage.setItem(PREFS_KEY, JSON.stringify(value));
+            }
+          } catch {
+            /* a full or blocked localStorage must not break reminders */
+          }
+          publish();
+        },
+        refresh: () => {
+          const next = read();
+          if (next.muted === value.muted) return;
+          value = next;
+          publish();
         },
         dispose: () => { listeners.clear(); },
       };
@@ -1250,6 +1404,48 @@ window.__ModuleLoader__.load({
             h('div', { className: 'dsh-answer-share-hint' }, tf('share.hint'))))));
     }
 
+    function SettingsIcon({ size }) {
+      const pixels = typeof size === 'number' ? size : 20;
+      return h('svg', {
+        viewBox: '0 0 24 24',
+        width: pixels,
+        height: pixels,
+        fill: 'none',
+        stroke: 'currentColor',
+        strokeWidth: 1.8,
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round',
+        'aria-hidden': true,
+        focusable: false,
+      },
+      h('path', { d: 'M6 9a6 6 0 0 1 12 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6Z' }),
+      h('path', { d: 'M10 19a2 2 0 0 0 4 0' }));
+    }
+
+    function SettingsSection({ usePrefs, setMuted, t }) {
+      const prefs = usePrefs(snapshot => snapshot);
+      const muted = prefs?.muted === true;
+      return h('div', { className: 'dsh-answer-settings' },
+        h('style', null, STYLES),
+        h('h3', { className: 'dsh-answer-settings-title' }, t('title')),
+        h('p', { className: 'dsh-answer-settings-desc' }, t('description')),
+        h('div', { className: 'dsh-answer-settings-card' },
+          h('div', { className: 'dsh-answer-settings-copy' },
+            h('div', { className: 'dsh-answer-settings-label' }, t('mute.label')),
+            h('div', { className: 'dsh-answer-settings-hint' }, t('mute.hint'))),
+          h('div', { className: 'dsh-answer-settings-control' },
+            h('span', { className: 'dsh-answer-settings-state' }, muted ? t('mute.on') : t('mute.off')),
+            h('button', {
+              type: 'button',
+              role: 'switch',
+              className: 'dsh-answer-settings-switch' + (muted ? ' dsh-answer-on' : ''),
+              'aria-checked': muted,
+              'aria-label': t('mute.label'),
+              onClick: () => { setMuted(!muted); },
+            }))),
+        h('div', { className: 'dsh-answer-settings-footer' }, t('saved')));
+    }
+
     function AnswerNotifier({
       useNotices,
       useCall,
@@ -1349,6 +1545,7 @@ window.__ModuleLoader__.load({
         const calls = createValueStore(null);
         const share = createValueStore(null);
         const toast = createValueStore(null);
+        const prefs = createPrefsStore();
         const sounds = createSounds();
         let toastSeq = 0;
 
@@ -1359,6 +1556,7 @@ window.__ModuleLoader__.load({
         const clearToast = () => { toast.set(null); };
 
         const tf = ctx.locale.bind(NS_FUN);
+        const ts = ctx.locale.bind(NS_SETTINGS);
 
         const viewVisible = () => typeof document !== 'undefined'
           && document.visibilityState === 'visible'
@@ -1372,6 +1570,15 @@ window.__ModuleLoader__.load({
 
         ctx.effect(() => ctx.locale.register(NS, DICTIONARIES), 'answer-notifier: dictionaries');
         ctx.effect(() => ctx.locale.register(NS_FUN, FUN_DICTIONARIES), 'answer-notifier: fun dictionaries');
+        ctx.effect(() => ctx.locale.register(NS_SETTINGS, SETTINGS_DICTIONARIES), 'answer-notifier: settings dictionaries');
+
+        ctx.effect(() => {
+          const onStorage = (event) => {
+            if (event.key === PREFS_KEY) prefs.refresh();
+          };
+          window.addEventListener('storage', onStorage);
+          return () => { window.removeEventListener('storage', onStorage); };
+        }, 'answer-notifier: sync preferences across tabs');
 
         const recallTimers = new Set();
         const scheduleRecall = (data) => {
@@ -1393,6 +1600,15 @@ window.__ModuleLoader__.load({
             completedAt: data.completedAt,
             title: data.title,
           });
+        };
+
+        const setMuted = (muted) => {
+          prefs.setMuted(muted);
+          if (muted) {
+            sounds.stopRing();
+            calls.set(null);
+            for (const notice of notices.getSnapshot()) notices.remove(notice.id);
+          }
         };
 
         ctx.effect(() => {
@@ -1424,6 +1640,7 @@ window.__ModuleLoader__.load({
               if (ctx.sessions.subagentAddress?.(sessionId) !== undefined) continue;
               // The conversation itself is already showing the finished answer.
               if (isActivelyViewing(sessionId)) continue;
+              if (prefs.getSnapshot().muted) continue;
 
               const title = summary?.displayTitle;
               const data = {
@@ -1487,6 +1704,7 @@ window.__ModuleLoader__.load({
           calls.dispose();
           share.dispose();
           toast.dispose();
+          prefs.dispose();
         }, 'answer-notifier: teardown');
 
         const answerCall = (call) => {
@@ -1538,6 +1756,23 @@ window.__ModuleLoader__.load({
             tf,
           }),
         }, AnswerNotifier));
+
+        ctx.slots.inject('settings.section', () => ctx.slots.register({
+          name: 'settings.section',
+          id: 'answer-notifier',
+          order: 45,
+          label: () => ts('nav'),
+          locale: NS_SETTINGS,
+          inject: () => ({
+            hooks: { prefs },
+            setMuted,
+          }),
+        }, SettingsSection));
+
+        ctx.slots.inject('settings.section.icon', () => ctx.slots.register({
+          name: 'settings.section.icon',
+          id: 'answer-notifier',
+        }, SettingsIcon));
       },
     };
   },

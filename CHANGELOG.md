@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## 1.2.0 — 2027-01-01
+
+- Added a first-class **设置 / Settings** section for the plugin: open **Settings → 回答完成提醒** (or **Plugins → dsh-answer-notifier → Settings**) to find it.
+- Added **静音模式 / Mute mode**. Turning it on pauses all chimes, banners and video calls, and immediately dismisses any reminder or incoming call on screen; turning it off resumes reminders. The preference is stored in this browser's localStorage and stays in sync across its tabs.
+- Registered a bell icon for the settings section and added `@deepseek-ai/dsh-client-ui-settings` to the client inject list.
+
 ## 1.1.0 — 2027-01-01
 
 - Added the playful **DeepSeek video-call** overlay: long background runs (10+ minutes) or every third background completion (when you are not viewing that Session) ring like an incoming video call. **Accept** opens the Session, **Decline** shows “已老实”, and **Later** calls back after one minute. Ordinary completions keep the lightweight banner and chime.

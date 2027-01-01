@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0b3b8c"/>
+      <stop offset="1" stop-color="#081d4a"/>
+    </linearGradient>
+    <linearGradient id="whale" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f2f9ff"/>
+      <stop offset="1" stop-color="#9bd5ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <circle cx="64" cy="66" r="46" fill="#1d5fd0" opacity=".32"/>
+  <path d="M25 74c6-24 29-39 53-31 10 3 18 10 22 20 6-1 12-4 17-9-2 9-7 16-14 20 2 8 0 15-4 21-4-8-10-12-18-12-10 0-18 4-26 12-4-8-10-14-18-16-4-2-8-4-12-7Z" fill="url(#whale)"/>
+  <circle cx="83" cy="55" r="4.2" fill="#0b2a63"/>
+  <circle cx="84.4" cy="53.6" r="1.4" fill="#ffffff"/>
+  <path d="M34 80c8 12 24 18 40 12" stroke="#4aa3f0" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M99 42c4-8 10-12 16-13-3 6-4 11-4 17Z" fill="#eaf4ff"/>
+  <circle cx="30" cy="27" r="3.2" fill="#ffffff" opacity=".28"/>
+  <circle cx="104" cy="104" r="4.5" fill="#ffffff" opacity=".18"/>
+</svg>

@@ -79,7 +79,7 @@ Open **Plugins** → **Installed plugins** → **dsh-answer-notifier** → the *
   - **Regular task reminders** — on by default for Sessions you start manually.
   - **Automation task reminders** — scheduled tasks and goal auto-continuations: *Never remind* / *Only once when the task ends* (default) / *Remind on every completion*. The *end* option keeps an active goal quiet until its final round.
 - **Reminder theme** — DeepSeek video call (default) or BP pager (classic 90s pager shell with green LCD).
-- **Caller ID** — a list of names and optional avatars, shown at random by default, or in order / always the first. Upload an avatar image for each caller (center-cropped to 128×128 locally). Defaults: `DeepSeek`, `老板`, `导师`, `10086`.
+- **Caller ID** — a list of names and optional avatars, shown at random by default, or in order / always the first. Upload an avatar image for each caller (center-cropped to 128×128 locally). Defaults: `DeepSeek` (old whale logo), `鲸鱼娘` (whale-girl avatar), `老板`, `导师`, `10086`. Use **Export list / Import list** to move your own caller pack between browsers as a local JSON file — personal avatars do not need to live in the repository.
 - **Preview** — try the current theme and caller name right away.
 
 Changes apply immediately and are stored in this browser's `localStorage` (`dsh-answer-notifier:prefs`), synced across tabs of the same browser. Preferences do not roam to other browsers or Hosts and never touch the network.
